@@ -5,44 +5,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>拜拖拜拖 Towing Service</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --color-primary: #FFD700;
-            --color-background: #000000;
-            --color-surface: #1E1E1E;
-            --color-input-bg: #2C2C2C;
-            --color-text: #FFFFFF;
+            /* Macaron Orange Theme Palette */
+            --color-background-start: #1a1a1a;
+            --color-background-end: #0d0d0d;
+
+            --color-surface: rgba(40, 40, 40, 0.75);
+            --color-surface-solid: #222222;
+            --color-border: rgba(255, 255, 255, 0.12);
+
+            /* Pale Macaron Orange */
+            --color-primary-start: #FFCC80;
+            --color-primary-end: #FFA726;
+
+            --color-text: #E0E0E0;
             --color-text-secondary: #AAAAAA;
-            --font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            --header-height: 80px;
+
+            --font-family: 'Kanit', 'Noto Sans TC', sans-serif;
+            --header-height: 70px;
+
+            --glass-blur: blur(14px);
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 20px rgba(255, 204, 128, 0.15);
+            --radius-main: 16px;
         }
 
         * {
             box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             margin: 0;
             padding: 0;
-            background-color: var(--color-background);
+            background: linear-gradient(180deg, var(--color-background-start), var(--color-background-end));
             color: var(--color-text);
             font-family: var(--font-family);
             min-height: 100vh;
             display: flex;
             justify-content: center;
+            overflow-x: hidden;
         }
 
         #app {
             width: 100%;
             max-width: 480px;
-            background-color: var(--color-background);
             display: flex;
             flex-direction: column;
             min-height: 100vh;
             position: relative;
-            overflow-x: hidden;
-            /* Prevent horizontal scroll for sidebar */
+            background: #000;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
         }
 
         /* Header */
@@ -50,56 +72,67 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 16px;
-            background-color: var(--color-surface);
+            padding: 0 20px;
             height: var(--header-height);
             position: relative;
             z-index: 100;
+            backdrop-filter: var(--glass-blur);
+            background: rgba(26, 26, 26, 0.9);
+            border-bottom: 1px solid var(--color-border);
         }
 
         .menu-btn {
-            background: #333;
-            border: none;
-            color: var(--color-primary);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            color: var(--color-primary-start);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
             cursor: pointer;
-            z-index: 10;
+            transition: all 0.2s ease;
+        }
+
+        .menu-btn:active {
+            transform: scale(0.95);
         }
 
         .logo-container {
             position: absolute;
-            left: 0;
-            right: 0;
-            text-align: center;
+            left: 50%;
             top: 50%;
-            transform: translateY(-50%);
+            transform: translate(-50%, -50%);
             z-index: 1;
             cursor: pointer;
+            height: 48px;
+            display: flex;
+            align-items: center;
         }
 
         .logo-img {
-            height: 70px;
+            height: 100%;
             object-fit: contain;
-            filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.3));
+            mix-blend-mode: lighten;
         }
 
         .join-btn {
             background: transparent;
-            border: 1px solid var(--color-primary);
-            color: var(--color-primary);
-            padding: 6px 12px;
-            border-radius: 20px;
+            border: 2px solid var(--color-primary-start);
+            color: var(--color-primary-start);
+            padding: 6px 14px;
+            border-radius: 8px;
             cursor: pointer;
-            font-weight: bold;
+            font-weight: 700;
             font-size: 13px;
-            z-index: 10;
-            white-space: nowrap;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .join-btn:active {
+            background: var(--color-primary-start);
+            color: black;
         }
 
         /* Sidebar Styles */
@@ -109,7 +142,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
             z-index: 900;
             display: none;
             opacity: 0;
@@ -124,28 +158,22 @@
         .sidebar {
             position: fixed;
             top: 0;
-            left: -280px;
-            /* Hide by default */
+            left: -320px;
             width: 280px;
             height: 100%;
-            background: var(--color-surface);
+            background: #252525;
             z-index: 1000;
-            transition: left 0.3s ease-out;
-            padding: 20px;
+            transition: left 0.3s cubic-bezier(0.2, 1, 0.3, 1);
+            padding: 30px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
-            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+            gap: 15px;
+            box-shadow: 10px 0 40px rgba(0, 0, 0, 0.6);
+            border-right: 1px solid var(--color-border);
         }
 
         .sidebar.active {
             left: 0;
-        }
-
-        .sidebar-header {
-            display: flex;
-            justify-content: flex-end;
-            margin-bottom: 20px;
         }
 
         .close-btn {
@@ -154,209 +182,248 @@
             color: white;
             font-size: 24px;
             cursor: pointer;
+            align-self: flex-end;
+            margin-bottom: 20px;
+            opacity: 0.7;
         }
 
         .sidebar-link {
-            color: white;
+            color: #ddd;
             text-decoration: none;
-            font-size: 18px;
-            padding: 10px 0;
-            border-bottom: 1px solid #333;
+            font-size: 16px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 16px;
+            transition: transform 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .sidebar-link:active {
+            transform: scale(0.98);
+            border-color: var(--color-primary-start);
         }
 
         .sidebar-link span {
-            color: var(--color-primary);
+            color: var(--color-primary-start);
+            font-size: 14px;
             font-weight: bold;
         }
 
-        /* Hero & Home */
+        /* Hero */
         .hero {
-            padding: 20px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            background: var(--color-background);
         }
 
         .hero img {
             width: 100%;
-            border-radius: 0;
+            border-radius: var(--radius-main);
             display: block;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--color-border);
         }
 
         .hero-text {
             color: white;
-            font-size: 16px;
+            font-size: 18px;
+            font-weight: 700;
             letter-spacing: 1px;
             margin-bottom: 30px;
             text-align: center;
+            opacity: 0.95;
         }
 
         /* Action Buttons */
         .action-container {
             display: flex;
-            gap: 20px;
+            gap: 16px;
             width: 100%;
             justify-content: center;
-            padding-bottom: 40px;
+            padding-bottom: 30px;
         }
 
         .action-btn {
-            width: 45%;
-            aspect-ratio: 1;
-            border-radius: 24px;
+            flex: 1;
+            flex-basis: 0;
+            aspect-ratio: 1.1;
+            border-radius: 12px;
             border: none;
-            font-size: 20px;
-            font-weight: 900;
+            font-size: 18px;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-            transition: transform 0.2s;
+            gap: 10px;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+            text-align: center;
         }
 
         .action-btn:active {
-            transform: scale(0.95);
+            transform: scale(0.96);
         }
 
         .btn-primary {
-            background-color: var(--color-primary);
+            background: linear-gradient(135deg, var(--color-primary-start), var(--color-primary-end));
             color: black;
+            box-shadow: 0 4px 15px rgba(255, 204, 128, 0.4);
         }
 
         .btn-secondary {
-            background-color: #1E1E1E;
-            color: var(--color-primary);
-            border: 2px solid var(--color-primary);
+            background: #2A2A2A;
+            /* Darker Grey requested */
+            color: var(--color-primary-start);
+            border: 2px solid var(--color-primary-start);
         }
 
-        /* Form Container */
-        .form-container {
+        /* Service Cards */
+        .service-section {
+            padding: 10px 24px 40px;
+        }
+
+        .service-section-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--color-primary-start);
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--color-surface);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-main);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            transition: transform 0.2s;
+        }
+
+        .service-card:active {
+            transform: scale(0.98);
+        }
+
+        .service-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            /* Large Icon */
+            color: var(--color-primary-start);
+            /* Orange Lines */
+            margin-bottom: 8px;
+            filter: drop-shadow(0 0 10px rgba(255, 204, 128, 0.3));
+        }
+
+        .service-card h3 {
+            margin: 0;
+            font-size: 18px;
+            color: var(--color-primary-start);
+            font-weight: 700;
+        }
+
+        .service-card p {
+            margin: 0;
+            font-size: 13px;
+            color: #bbb;
+            line-height: 1.6;
+        }
+
+        .btn-more {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--color-primary-start);
+            padding: 8px 24px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* Form Logic */
+        .form-container,
+        #content-area {
             flex: 1;
             display: flex;
             flex-direction: column;
-            background-color: var(--color-background);
             animation: fadeIn 0.3s ease-out;
         }
 
         .form-card {
             background: var(--color-surface);
-            margin: 16px;
-            border-radius: 16px;
-            padding: 24px 16px;
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--color-border);
+            margin: 20px;
+            border-radius: var(--radius-main);
+            padding: 30px 24px;
             flex: 1;
             display: flex;
             flex-direction: column;
-            border: 1px solid #333;
+            position: relative;
         }
 
-        /* Input Styling */
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-label {
-            display: block;
-            color: var(--color-text-secondary);
-            margin-bottom: 8px;
-            font-size: 14px;
-        }
-
-        .form-input {
-            width: 100%;
-            background: var(--color-input-bg);
-            border: 1px solid #444;
+        .section-title {
+            text-align: center;
             color: white;
-            padding: 12px 16px;
-            border-radius: 8px;
-            font-size: 16px;
-            outline: none;
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--color-border);
+            letter-spacing: 1px;
         }
 
-        .form-input:focus {
-            border-color: var(--color-primary);
-        }
-
-        /* Radio & Checkbox */
-        .radio-group {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .radio-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            color: #ddd;
-        }
-
-        .radio-item input[type="radio"] {
-            accent-color: var(--color-primary);
-            width: 18px;
-            height: 18px;
-        }
-
-        .checkbox-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .checkbox-item {
-            display: flex;
-            align-items: center;
-            padding: 12px;
-            background: var(--color-input-bg);
-            border-radius: 8px;
-            border: 1px solid transparent;
-            cursor: pointer;
-        }
-
-        .checkbox-item.checked {
-            border-color: var(--color-primary);
-            background: #3a3a20;
-        }
-
-        .checkbox-item input {
-            accent-color: var(--color-primary);
-            width: 20px;
-            height: 20px;
-            margin-right: 12px;
-        }
-
-        /* Map Placeholder */
-        .map-placeholder {
+        .progress-container {
             width: 100%;
-            height: 150px;
-            background-color: #333;
-            border-radius: 8px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #888;
-            margin-bottom: 16px;
-            border: 1px solid #444;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
         }
 
-        /* Discount / Grid Items */
+        .progress-fill {
+            height: 100%;
+            background: var(--color-primary-start);
+            box-shadow: 0 0 15px var(--color-primary-start);
+            transition: width 0.3s ease;
+        }
+
         .grid-select {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 16px;
+            gap: 12px;
         }
 
         .grid-card {
-            background: #2C2C2C;
-            /* Dark style */
-            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
             padding: 20px;
             display: flex;
             flex-direction: column;
@@ -364,29 +431,99 @@
             justify-content: center;
             gap: 12px;
             cursor: pointer;
-            border: 2px solid transparent;
-            height: 140px;
+            height: 130px;
             transition: all 0.2s;
         }
 
         .grid-card.selected {
-            background: #3A3A20;
-            border-color: var(--color-primary);
+            background: rgba(255, 204, 128, 0.1);
+            border-color: var(--color-primary-start);
+            box-shadow: 0 0 15px rgba(255, 204, 128, 0.1) inset;
         }
 
         .grid-card .icon {
             font-size: 32px;
-            color: var(--color-primary);
+            margin-bottom: 5px;
+            color: #ddd;
+        }
+
+        .grid-card.selected .icon {
+            color: var(--color-primary-start);
         }
 
         .grid-card span {
-            font-weight: bold;
-            color: white;
-            margin-top: 5px;
-            text-align: center;
+            font-weight: 700;
+            color: #ddd;
+            font-size: 14px;
         }
 
-        /* Detail List Items (Insurance, Banks) */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--color-primary-start);
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #333;
+            color: white;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--color-primary-start);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-submit {
+            background: var(--color-primary-start);
+            color: black;
+            font-weight: 800;
+            padding: 16px;
+            border-radius: 8px;
+            border: none;
+            width: 100%;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 24px;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        .btn-submit:active {
+            transform: translateY(4px);
+        }
+
+        .btn-prev {
+            background: transparent;
+            color: #888;
+            padding: 16px;
+            border-radius: 8px;
+            border: none;
+            width: 100%;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-prev:hover {
+            color: white;
+        }
+
         .detail-list {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -394,188 +531,97 @@
         }
 
         .detail-item {
-            background: #2C2C2C;
-            /* Dark background */
+            background: rgba(255, 255, 255, 0.03);
             padding: 15px;
             border-radius: 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
             cursor: pointer;
-            border: 2px solid transparent;
+            border: 1px solid transparent;
             height: 100px;
+            transition: all 0.2s;
         }
 
         .detail-item.selected {
-            border-color: var(--color-primary);
-            box-shadow: 0 0 10px var(--color-primary);
+            background: rgba(255, 204, 128, 0.1);
+            border-color: var(--color-primary-start);
+        }
+
+        .detail-item img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
         }
 
         .detail-item span {
-            color: white;
-            font-weight: bold;
-            font-size: 12px;
-            text-align: center;
-        }
-
-        /* Case Inquiry Styles */
-        .inquiry-card {
-            background: #2C2C2C;
-            border-radius: 16px;
-            overflow: hidden;
-            color: white;
-            margin-top: 20px;
-            border: 1px solid #444;
-        }
-
-        .inquiry-header {
-            display: flex;
-            align-items: center;
-            padding: 16px;
-            border-bottom: 1px solid #444;
-            gap: 12px;
-        }
-
-        .driver-avatar {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: #555;
-            object-fit: cover;
-        }
-
-        .inquiry-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            border-bottom: 1px solid #444;
-        }
-
-        .inquiry-cell {
-            padding: 12px;
-            border-right: 1px solid #444;
-            border-bottom: 1px solid #444;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-        }
-
-        .inquiry-cell:nth-child(even) {
-            border-right: none;
-        }
-
-        .cell-label {
-            font-size: 12px;
-            color: #ccc;
-            font-weight: bold;
-        }
-
-        .cell-value {
-            font-size: 14px;
-            font-weight: 900;
-            color: white;
-        }
-
-        .status-section {
-            background: var(--color-primary);
-            color: black;
-            padding: 16px;
-            text-align: center;
-            font-weight: bold;
-        }
-
-        .inquiry-actions {
-            padding: 16px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .pay-btn {
-            background: var(--color-primary);
-            color: black;
-            border: none;
-            padding: 8px 30px;
-            border-radius: 20px;
-            font-weight: bold;
-            cursor: pointer;
+            font-size: 13px;
+            color: #ddd;
         }
 
         /* Footer */
         .footer {
             margin-top: auto;
-            border-top: 1px solid #333;
-            padding: 20px;
-            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: 24px;
+            background: #111;
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            gap: 15px;
         }
-
-        /* Removed Footer Links as they moved to Sidebar */
-        /* .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; } */
 
         .contact-info {
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            flex: 1;
+            gap: 8px;
         }
 
         .contact-btn {
-            background: #333;
-            color: white;
-            padding: 10px;
-            border-radius: 30px;
+            background: #252525;
+            color: #ccc;
+            padding: 8px 14px;
+            border-radius: 4px;
             display: flex;
             align-items: center;
             gap: 12px;
-            border: 1px solid #444;
+            border: 1px solid #333;
+            font-size: 13px;
         }
 
         .contact-icon {
-            background: var(--color-primary);
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
+            background: var(--color-primary-start);
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
             display: flex;
             justify-content: center;
             align-items: center;
             color: black;
+            font-size: 12px;
             font-weight: bold;
             flex-shrink: 0;
         }
 
-        .contact-text {
-            flex: 1;
-            text-align: left;
-            font-weight: bold;
-            padding-left: 5px;
-        }
-
-        /* Social Buttons - Bottom Right */
         .social-links {
             display: flex;
+            gap: 12px;
             flex-direction: column;
-            gap: 10px;
+            /* Vertical */
         }
 
         .social-circle-btn {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: 2px solid white;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            background: #252525;
             padding: 10px;
-            background: transparent;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-            transition: transform 0.2s;
         }
 
         .social-circle-btn img {
@@ -584,227 +630,285 @@
             object-fit: contain;
         }
 
-        .social-circle-btn:active {
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 16px;
+            width: 80%;
+            max-width: 320px;
+            text-align: center;
+            border: 1px solid #333;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
             transform: scale(0.95);
+            transition: transform 0.3s;
         }
 
-        /* Buttons */
-        .btn-submit {
-            background: var(--color-primary);
-            color: black;
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            color: var(--color-primary-start);
+            font-size: 20px;
             font-weight: 900;
-            padding: 16px;
-            border-radius: 30px;
-            border: none;
-            width: 100%;
-            font-size: 18px;
-            cursor: pointer;
-            margin-top: 20px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
         }
 
-        .btn-prev {
-            background: #444;
-            color: white;
-            padding: 16px;
-            border-radius: 30px;
+        .modal-message {
+            color: #ccc;
+            font-size: 15px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .modal-btn {
+            background: var(--color-primary-start);
+            color: black;
             border: none;
-            width: 100%;
+            padding: 12px 0;
+            border-radius: 8px;
+            font-weight: bold;
             font-size: 16px;
+            width: 100%;
             cursor: pointer;
-            margin-top: 10px;
+            transition: transform 0.1s;
         }
 
-        /* Insurance Grid */
-        /* .insurance-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+        .modal-btn:active {
+            transform: translateY(4px);
+        }
+
+        /* Radio & Checkbox */
+        .radio-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .radio-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+            color: #ccc;
+        }
+
+        .radio-item:has(input:checked) {
+            background: rgba(255, 204, 128, 0.15);
+            border-color: var(--color-primary-start);
+            color: var(--color-primary-start);
+        }
+
+        .radio-item input {
+            accent-color: var(--color-primary-start);
+        }
+
+        .checkbox-list {
+            gap: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .checkbox-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            color: #ccc;
+        }
+
+        .checkbox-item.checked {
+            background: rgba(255, 204, 128, 0.1);
+            border-color: var(--color-primary-start);
+            color: white;
+        }
+
+        .checkbox-item input {
+            accent-color: var(--color-primary-start);
+            width: 18px;
+            height: 18px;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 180px;
+            background: #111;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #555;
+            margin-bottom: 20px;
+            border: 2px dashed #333;
+        }
+
+        .inquiry-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 20px;
+            border: 1px solid var(--color-border);
+        }
+
+        .inquiry-header {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid var(--color-border);
             gap: 12px;
         }
 
-        .insurance-item {
-            background: white;
-            padding: 15px;
-            border-radius: 12px;
+        .driver-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #333;
+        }
+
+        .inquiry-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .inquiry-cell {
+            padding: 16px;
+            border-right: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 8px;
-            height: 100px;
-            cursor: pointer;
-            border: 2px solid transparent;
+            gap: 6px;
         }
 
-        .insurance-item.selected {
-            border-color: var(--color-primary);
-            box-shadow: 0 0 10px var(--color-primary);
+        .cell-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
         }
 
-        .insurance-item img {
-            max-width: 80%;
-            max-height: 40px;
-        } */
-
-        /* Service Section */
-        .service-section {
-            background: var(--color-background);
-            padding-bottom: 40px;
+        .cell-value {
+            font-size: 15px;
+            font-weight: bold;
             color: white;
-            padding-top: 20px;
         }
 
-        .service-section-title {
-            text-align: center;
-            font-size: 24px;
-            font-weight: 900;
-            color: var(--color-primary);
-            margin-bottom: 20px;
-            letter-spacing: 2px;
-            position: relative;
-            display: inline-block;
-            width: 100%;
-        }
-
-        /* Decorative lines around title */
-        .service-section-title::before,
-        .service-section-title::after {
-            content: '';
-            display: inline-block;
-            width: 30px;
-            height: 2px;
-            background: var(--color-primary);
-            vertical-align: middle;
-            margin: 0 10px;
-        }
-
-        .service-list {
+        .status-steps {
             display: flex;
-            flex-direction: column;
-            gap: 20px;
-            padding: 0 20px;
-        }
-
-        .service-card {
-            background: #2C2C2C;
-            border: 1px solid #444;
-            border-radius: 20px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
             align-items: center;
-            text-align: center;
-            gap: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding: 0 5px;
         }
 
-        .service-icon-img {
-            width: 80px;
-            height: 60px;
-            object-fit: contain;
-            filter: invert(1);
-            mix-blend-mode: screen;
-        }
-
-        .service-card h3 {
-            margin: 0;
-            font-size: 20px;
-            font-weight: 900;
-            color: var(--color-primary);
-        }
-
-        .service-card p {
-            margin: 0;
-            font-size: 14px;
-            color: #ccc;
-            font-weight: bold;
-        }
-
-        .btn-more {
-            background: var(--color-primary);
-            border: none;
-            color: black;
-            padding: 8px 40px;
-            border-radius: 20px;
-            font-weight: bold;
-            cursor: pointer;
+        .status-step {
             display: flex;
+            flex-direction: column;
             align-items: center;
             gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #333;
+            border: 3px solid #222;
+            transition: 0.3s;
+        }
+
+        .status-step.active .step-dot {
+            background: var(--color-primary-start);
+            box-shadow: 0 0 10px var(--color-primary-start);
+            border-color: transparent;
+        }
+
+        .step-label {
+            font-size: 11px;
+            color: #666;
+            transition: 0.3s;
+        }
+
+        .status-step.active .step-label {
+            color: var(--color-primary-start);
+            font-weight: bold;
+        }
+
+        .status-line {
+            flex: 1;
+            height: 3px;
+            background: #333;
+            margin: -20px 5px 0 5px;
+        }
+
+        .status-line.active {
+            background: var(--color-primary-start);
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
             margin-top: 10px;
         }
 
-        .btn-more::before {
-            content: '➜';
-            background: black;
-            color: var(--color-primary);
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 10px;
+        .tag {
+            border: 1px solid #444;
+            padding: 8px 16px;
+            border-radius: 4px;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
         }
 
-        /* Update Detail Item for Icon Support */
-        .detail-item img {
-            width: 40px;
-            height: 40px;
-            object-fit: contain;
-            margin-bottom: 5px;
-            filter: invert(1);
-            mix-blend-mode: screen;
+        .tag.selected {
+            border-color: var(--color-primary-start);
+            color: #000;
+            background: var(--color-primary-start);
         }
 
-        .step-indicator {
-            text-align: center;
-            color: var(--color-primary);
-            margin-bottom: 20px;
-            font-size: 18px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        .step-subtext {
-            text-align: center;
-            color: #888;
-            margin-bottom: 20px;
-            font-size: 14px;
-            margin-top: -15px;
-        }
-
-        .section-title {
-            text-align: center;
-            color: var(--color-text);
-            font-size: 20px;
-            font-weight: bold;
-            margin-bottom: 20px;
-            border: 1px solid var(--color-primary);
-            padding: 10px;
-            border-radius: 8px;
-            background: var(--color-surface);
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
-        }
-
-        /* Join Driver Specific Styles */
         .step-tabs {
             display: flex;
             justify-content: space-between;
             margin-bottom: 24px;
-            border-bottom: 1px solid #444;
+            border-bottom: 2px solid #222;
         }
 
         .step-tab {
@@ -818,272 +922,66 @@
         }
 
         .step-tab.active {
-            color: var(--color-primary);
-            border-bottom-color: var(--color-primary);
+            color: var(--color-primary-start);
+            border-bottom-color: var(--color-primary-start);
         }
 
-        .upload-section {
-            margin-top: 10px;
+        .hidden {
+            display: none !important;
         }
 
-        .upload-title {
-            color: white;
-            margin-bottom: 8px;
-            text-align: center;
-        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
 
-        .upload-box {
-            border: 2px dashed #444;
-            border-radius: 12px;
-            height: 150px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: #252525;
-            cursor: pointer;
-            transition: border-color 0.3s;
-            position: relative;
-        }
-
-        .upload-box:hover {
-            border-color: var(--color-primary);
-        }
-
-        .upload-icon {
-            font-size: 32px;
-            color: #666;
-            margin-bottom: 8px;
-        }
-
-        .upload-text {
-            color: #888;
-            font-size: 14px;
-        }
-
-        .tag-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .tag {
-            border: 1px solid #444;
-            padding: 6px 16px;
-            border-radius: 20px;
-            color: #ccc;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .tag.selected {
-            border-color: var(--color-primary);
-            color: var(--color-primary);
-            background: rgba(255, 215, 0, 0.1);
-        }
-
-        .date-range {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .date-input {
-            flex: 1;
-            background: var(--color-input-bg);
-            border: 1px solid #444;
-            color: white;
-            padding: 10px;
-            border-radius: 8px;
-        }
-
-        /* Modal Styles */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .modal-content {
-            background: #2C2C2C;
-            padding: 30px;
-            border-radius: 16px;
-            width: 80%;
-            max-width: 320px;
-            text-align: center;
-            border: 1px solid #444;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            transform: scale(0.9);
-            transition: transform 0.3s;
-        }
-
-        .modal-overlay.active .modal-content {
-            transform: scale(1);
-        }
-
-        .modal-title {
-            color: var(--color-primary);
-            font-size: 20px;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-
-        .modal-message {
-            color: #ddd;
-            font-size: 16px;
-            margin-bottom: 25px;
-            line-height: 1.5;
-            white-space: pre-wrap;
-            /* allow newlines */
-        }
-
-        .modal-btn {
-            background: var(--color-primary);
-            color: black;
-            border: none;
-            padding: 10px 30px;
-            border-radius: 25px;
-            font-weight: bold;
-            font-size: 16px;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        /* Progress Bar Styles */
-        .status-steps {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 20px;
-            padding: 0 10px;
-        }
-
-        .status-step {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .step-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #444;
-            border: 2px solid #2C2C2C;
-            transition: 0.3s;
-        }
-
-        .status-step.active .step-dot {
-            background: var(--color-primary);
-            box-shadow: 0 0 10px var(--color-primary);
-        }
-
-        .step-label {
-            font-size: 10px;
-            color: #666;
-            transition: 0.3s;
-        }
-
-        .status-step.active .step-label {
-            color: var(--color-primary);
-            font-weight: bold;
-        }
-
-        .status-line {
-            flex: 1;
-            height: 2px;
-            background: #444;
-            margin: -15px 5px 0 5px;
-            /* Adjust vertical align with dots */
-        }
-
-        .status-line.active {
-            background: var(--color-primary);
-        }
-
-        /* Linear Progress Bar */
-        .progress-container {
-            width: 100%;
-            height: 6px;
-            background: #444;
-            border-radius: 3px;
-            margin-bottom: 25px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: var(--color-primary);
-            transition: width 0.3s ease;
-            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
 
 <body>
     <div id="app">
-        <header><button class="menu-btn" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" width="24" height="24"
-                    stroke="currentColor" stroke-width="2" fill="none">
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg></button>
-            <div class="logo-container" onclick="exitForm()"><img src="./logo.png" alt="拜拖拜拖" class="logo-img"></div>
+        <header>
+            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+            <div class="logo-container" onclick="exitForm()"><img src="./logo_header.png" alt="拜拖拜拖" class="logo-img">
+            </div>
             <button class="join-btn" onclick="startJoin()">加入司機</button>
         </header>
-        <!-- Sidebar Overlay & Menu -->
         <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
         <div class="sidebar">
             <div class="sidebar-header"><button class="close-btn" onclick="toggleSidebar()">✕</button></div>
-            <!-- Moved Footer Links Here -->
             <a href="#" class="sidebar-link"><span>➜</span>關於我們</a>
-            <a href="#" class="sidebar-link" onclick="startJoin()"><span>➜</span>加入司機</a>
+            <a href="#" class="sidebar-link" onclick="startJoin(); toggleSidebar()"><span>➜</span>加入司機</a>
             <a href="#" class="sidebar-link"><span>➜</span>最新消息</a>
             <a href="#" class="sidebar-link"><span>➜</span>版權聲明</a>
             <a href="#" class="sidebar-link"><span>➜</span>價目表</a>
         </div>
-        <!-- Content Area -->
-        <div id="content-area" style="flex: 1; display: flex; flex-direction: column;">
-            <!-- Will be populated by render() -->
-        </div>
-        <!-- Footer (Static across views) -->
+        <div id="content-area" style="flex: 1; display: flex; flex-direction: column;"></div>
         <div class="footer">
             <div class="contact-info">
                 <div class="contact-btn">
-                    <div class="contact-icon">📞</div><span class="contact-text">0800-366-995</span>
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div><span
+                        class="contact-text">0800-366-995</span>
                 </div>
                 <div class="contact-btn">
-                    <div class="contact-icon">📱</div><span class="contact-text">0966-339-339</span>
+                    <div class="contact-icon"><i class="fas fa-mobile-alt"></i></div><span
+                        class="contact-text">0966-339-339</span>
                 </div>
                 <div class="contact-btn">
-                    <div class="contact-icon">✉</div><span class="contact-text"
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div><span class="contact-text"
                         style="font-size:14px;">service@carbus.com.tw</span>
                 </div>
             </div>
-            <div class="social-links"><button class="social-circle-btn"><img src="./icon_line.png"
-                        alt="LINE"></button><button class="social-circle-btn"><img src="./icon_messenger.png"
-                        alt="Messenger"></button></div>
+            <div class="social-links">
+                <button class="social-circle-btn"><img src="./icon_line.png" alt="LINE"></button>
+                <button class="social-circle-btn"><img src="./icon_messenger.png" alt="Messenger"></button>
+            </div>
         </div>
-        <!-- Custom Modal -->
         <div id="custom-modal" class="modal-overlay">
             <div class="modal-content">
                 <div class="modal-title">提示</div>
@@ -1092,662 +990,65 @@
             </div>
         </div>
     </div>
-    <script> // State
-
-        const state = {
-            view: 'home', // 'home' | 'form' | 'inquiry' | 'join'
-            step: 1,
-            inquiryResult: null, // null | object (order data)
-            data: {
-                discountType: '',
-                discountDetail: '',
-                cardNumber: '',
-                searchPhone: '', // Changed from caseId
-                searchPlate: '',
-                name: '',
-                gender: 'male',
-                phone: '',
-                plate: '',
-                problems: [],
-                locationType: 'street',
-                address: '',
-                floor: 'ground'
-            },
-            joinData: {
-                step: 1,
-                name: '', id: '', email: '', phone: '',
-                licenseType: 'pro',
-                licenses: [],
-                areas: [],
-                expStart: '', expEnd: '', company: '', jobDesc: ''
-            }
-        }
-
-        // Sidebar
-        function toggleSidebar() {
-            document.querySelector('.sidebar').classList.toggle('active');
-            document.querySelector('.sidebar-overlay').classList.toggle('active');
-        }
-
-        // Render logic
+    <script>
+        const state = { view: 'home', step: 1, inquiryResult: null, data: { discountType: '', discountDetail: '', cardNumber: '', searchPhone: '', searchPlate: '', name: '', gender: 'male', phone: '', plate: '', problems: [], locationType: 'street', address: '', floor: 'ground' }, joinData: { step: 1, name: '', id: '', email: '', phone: '', licenseType: 'pro', licenses: [], areas: [], expStart: '', expEnd: '', company: '', jobDesc: '' } }
+        function toggleSidebar() { document.querySelector('.sidebar').classList.toggle('active'); document.querySelector('.sidebar-overlay').classList.toggle('active'); }
+        function showModal(msg) { document.getElementById('modal-msg').innerText = msg; document.getElementById('custom-modal').classList.add('active'); }
+        function closeModal() { document.getElementById('custom-modal').classList.remove('active'); }
         function render() {
-            const container = document.getElementById('content-area');
-            let html = '';
-
+            const container = document.getElementById('content-area'); let html = '';
             if (state.view === 'home') {
-                html = `
-                <div class="hero">
-                    <img src="./hero-bg.png" alt="Roadside Assistance">
-                    <div class="hero-text">快速道路救援服務</div>
-                    <div class="action-container">
-                        <button class="action-btn btn-primary" onclick="startForm()">我要拖車</button>
-                        <button class="action-btn btn-secondary" onclick="startInquiry()">案件查詢</button>
-                    </div>
-                </div>
-                
-                <div class="service-section">
-                    <div class="service-section-title">服務項目</div>
-                    <div class="service-list">
-                        <div class="service-card">
-                            <img src="./icon_roadside.png" class="service-icon-img">
-                            <h3>道路救援</h3>
-                            <p>服務收費 1200 元起 | 24小時隨時服務</p>
-                            <button class="btn-more">了解更多</button>
-                        </div>
-                        <div class="service-card">
-                            <img src="./icon_basement.png" class="service-icon-img">
-                            <h3>地下室拖吊</h3>
-                            <p>地下室作業，高度限制1.8米以上皆可服務</p>
-                            <button class="btn-more">了解更多</button>
-                        </div>
-                        <div class="service-card">
-                            <img src="./icon_delivery.png" class="service-icon-img">
-                            <h3>車輛配送</h3>
-                            <p>全車載運長途方案</p>
-                            <button class="btn-more">了解更多</button>
-                        </div>
-                        <div class="service-card">
-                            <img src="./icon_supercar.png" class="service-icon-img">
-                            <h3>超跑運送</h3>
-                            <p>高單價車輛運送</p>
-                            <button class="btn-more">了解更多</button>
-                        </div>
-                        <div class="service-card">
-                            <img src="./icon_motorcycle.png" class="service-icon-img">
-                            <h3>機車救援</h3>
-                            <p>機車道路救援拖運服務，搬運中使用機用固定架，避免車輛二次傷害</p>
-                            <button class="btn-more">了解更多</button>
-                        </div>
-                        <div class="service-card">
-                            <img src="./icon_repair.png" class="service-icon-img">
-                            <h3>車輛維修</h3>
-                            <p>汽車維修、電瓶更換、二手胎、補胎、鈑金烤漆、更換玻璃</p>
-                            <button class="btn-more">了解更多</button>
-                        </div>
-                    </div>
-                </div>
-                `;
+                html = `<div class="hero"><img src="./hero_bg_modern.png" alt="Roadside Assistance"><div class="hero-text">快速道路救援服務</div>
+                    <div class="action-container"><button class="action-btn btn-primary" onclick="startForm()"><i class="fas fa-truck-pickup" style="font-size:32px; margin-bottom:5px;"></i>我要拖車</button><button class="action-btn btn-secondary" onclick="startInquiry()"><i class="fas fa-search" style="font-size:32px; margin-bottom:5px;"></i>案件查詢</button></div></div>
+                <div class="service-section"><div class="service-section-title"><span>服務項目</span></div><div class="service-list">
+                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-truck-pickup"></i></div><h3>道路救援</h3><p>服務收費 1200 元起 | 24小時隨時服務</p><button class="btn-more">了解更多</button></div>
+                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-warehouse"></i></div><h3>地下室拖吊</h3><p>地下室作業，高度限制1.8米以上皆可服務</p><button class="btn-more">了解更多</button></div>
+                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-truck-moving"></i></div><h3>車輛配送</h3><p>全車載運長途方案</p><button class="btn-more">了解更多</button></div>
+                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-gem"></i></div><h3>超跑運送</h3><p>高單價車輛運送</p><button class="btn-more">了解更多</button></div>
+                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-motorcycle"></i></div><h3>機車救援</h3><p>機車道路救援拖運服務</p><button class="btn-more">了解更多</button></div>
+                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-tools"></i></div><h3>車輛維修</h3><p>汽車維修、補胎、鈑金烤漆</p><button class="btn-more">了解更多</button></div>
+                </div></div>`;
             } else if (state.view === 'inquiry') {
-                html = `
-                <div class="form-card">
-                    <div class="section-title">案件查詢</div>
-                    
-                    <div class="form-group">
-                        <label class="form-label">手機號碼</label>
-                        <input type="tel" class="form-input" placeholder="請輸入申請時的手機號碼" value="${state.data.searchPhone}" oninput="state.data.searchPhone=this.value">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">車號</label>
-                        <input type="text" class="form-input" placeholder="請輸入車號" value="${state.data.searchPlate}" oninput="state.data.searchPlate=this.value">
-                    </div>
-
+                html = `<div class="form-card"><div class="section-title">案件查詢</div>
+                    <div class="form-group"><label class="form-label">手機號碼</label><input type="tel" class="form-input" placeholder="請輸入申請時的手機號碼" value="${state.data.searchPhone}" oninput="state.data.searchPhone=this.value"></div>
+                    <div class="form-group"><label class="form-label">車號</label><input type="text" class="form-input" placeholder="請輸入車號" value="${state.data.searchPlate}" oninput="state.data.searchPlate=this.value"></div>
                     <button class="btn-submit" style="margin-bottom:20px;" onclick="doInquiry()">查詢</button>
-                    
-                    ${state.inquiryResult ? `
-                        <div class="inquiry-card">
-                            <div class="status-steps">
-                                <div class="status-step active">
-                                    <div class="step-dot"></div>
-                                    <div class="step-label">已接單</div>
-                                </div>
-                                <div class="status-line active"></div>
-                                <div class="status-step active">
-                                    <div class="step-dot"></div>
-                                    <div class="step-label">派車中</div>
-                                </div>
-                                <div class="status-line"></div>
-                                <div class="status-step">
-                                    <div class="step-dot"></div>
-                                    <div class="step-label">抵達</div>
-                                </div>
-                                <div class="status-line"></div>
-                                <div class="status-step">
-                                    <div class="step-dot"></div>
-                                    <div class="step-label">完成</div>
-                                </div>
-                            </div>
-
-                            <div class="inquiry-header" style="margin-top:20px;">
-                                <div class="driver-avatar"></div>
-                                <div style="flex:1;">
-                                    <div style="font-weight:bold;">王大明 (司機)</div>
-                                    <div style="font-size:12px; color:#ccc;">車號: TLA-8888</div>
-                                </div>
-                                <div style="text-align:right;">
-                                    <div style="font-size:12px; color:#aaa;">案件編號</div>
-                                    <div style="font-weight:bold; color:var(--color-primary);">${state.inquiryResult.caseId}</div>
-                                </div>
-                            </div>
-
-                            <div class="inquiry-grid">
-                                <div class="inquiry-cell">
-                                    <span class="cell-label">車主</span>
-                                    <span class="cell-value">${state.inquiryResult.name}</span>
-                                </div>
-                                <div class="inquiry-cell">
-                                    <span class="cell-label">優惠方式</span>
-                                    <span class="cell-value">${state.inquiryResult.discountDetail || state.inquiryResult.discountType}</span>
-                                </div>
-                                <div class="inquiry-cell">
-                                    <span class="cell-label">車型</span>
-                                    <span class="cell-value">${state.inquiryResult.plate}</span>
-                                </div>
-                                <div class="inquiry-cell">
-                                    <span class="cell-label">地點</span>
-                                    <span class="cell-value">${state.inquiryResult.locationType}</span>
-                                </div>
-                            </div>
-                            
-                            <div style="margin-top:15px; background:#222; padding:10px; border-radius:8px; font-size:14px; display:flex; gap:10px;">
-                                <span style="color:#aaa;">故障與位置：</span>
-                                <span style="flex:1;">${state.inquiryResult.problems.join(', ')} @ ${state.inquiryResult.address}</span>
-                            </div>
-
-                            <div class="inquiry-actions">
-                                <button class="pay-btn" onclick="alert('開啟付款連結...')">前往付款</button>
-                            </div>
-
-                        </div>
-                    ` : ''}
-                    
-                    <button class="btn-prev" onclick="exitForm()">回首頁</button>
-                </div>
-                `;
+                    ${state.inquiryResult ? `<div class="inquiry-card"><div class="status-steps" style="margin-top:20px; padding:0 10px;"><div class="status-step active"><div class="step-dot"></div><div class="step-label">已接單</div></div><div class="status-line active"></div><div class="status-step active"><div class="step-dot"></div><div class="step-label">派車中</div></div><div class="status-line"></div><div class="status-step"><div class="step-dot"></div><div class="step-label">抵達</div></div><div class="status-line"></div><div class="status-step"><div class="step-dot"></div><div class="step-label">完成</div></div></div><div class="inquiry-header" style="margin-top:10px;"><div class="driver-avatar"></div><div style="flex:1;"><div style="font-weight:bold; font-size:15px;">王大明 (司機)</div><div style="font-size:12px; color:#aaa;">車號: TLA-8888</div></div><div style="text-align:right;"><div style="font-size:11px; color:#888;">案件編號</div><div style="font-weight:bold; color:var(--color-primary-start);">${state.inquiryResult.caseId}</div></div></div><div class="inquiry-grid"><div class="inquiry-cell"><span class="cell-label">車主</span><span class="cell-value">${state.inquiryResult.name}</span></div><div class="inquiry-cell"><span class="cell-label">優惠方式</span><span class="cell-value">${state.inquiryResult.discountDetail || state.inquiryResult.discountType}</span></div><div class="inquiry-cell"><span class="cell-label">車型</span><span class="cell-value">${state.inquiryResult.plate}</span></div><div class="inquiry-cell"><span class="cell-label">地點</span><span class="cell-value">${state.inquiryResult.locationType}</span></div></div><div style="margin:15px; background:rgba(0,0,0,0.3); padding:10px; border-radius:8px; font-size:13px; display:flex; gap:10px;"><span style="color:#aaa;">故障與位置：</span><span style="flex:1;">${state.inquiryResult.problems.join(', ')} @ ${state.inquiryResult.address}</span></div><div class="inquiry-actions" style="padding:16px; text-align:center;"><button class="btn-primary" style="padding:10px 30px; border-radius:4px; border:none; font-weight:bold; cursor:pointer;" onclick="alert('開啟付款連結...')">前往付款</button></div></div>` : ''}
+                    <button class="btn-prev" onclick="exitForm()">回首頁</button></div>`;
             } else if (state.view === 'join') {
                 const s = state.joinData.step;
-                html = `
-                    <div class="form-card">
-                        <div class="section-title">司機註冊</div>
-                        <div class="step-tabs">
-                            <div class="step-tab ${s >= 1 ? 'active' : ''}">1.基本資料</div>
-                            <div class="step-tab ${s >= 2 ? 'active' : ''}">2.駕照資訊</div>
-                            <div class="step-tab ${s >= 3 ? 'active' : ''}">3.經歷</div>
-                        </div>
-                `;
-
-                if (s === 1) {
-                    html += `
-                        <div class="form-group">
-                            <label class="form-label">姓名</label>
-                            <input type="text" class="form-input" placeholder="請輸入全名" value="${state.joinData.name}" oninput="state.joinData.name=this.value">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">身分證字號</label>
-                            <input type="text" class="form-input" placeholder="請輸入身分證字號" value="${state.joinData.id}" oninput="state.joinData.id=this.value">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">聯絡信箱</label>
-                            <input type="email" class="form-input" placeholder="請輸入 E-mail" value="${state.joinData.email}" oninput="state.joinData.email=this.value">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">手機號碼</label>
-                            <input type="tel" class="form-input" placeholder="0912345678" value="${state.joinData.phone}" oninput="state.joinData.phone=this.value">
-                        </div>
-                        <div class="form-group">
-                             <div class="upload-title">身分證正面</div>
-                             <div class="upload-box">
-                                 <div class="upload-icon">📷</div>
-                                 <div class="upload-text">點擊上傳照片</div>
-                             </div>
-                        </div>
-                        <button class="btn-submit" onclick="setJoinStep(2)">下一步</button>
-                        <button class="btn-prev" onclick="exitForm()">取消</button>
-                    `;
-                } else if (s === 2) {
-                    const areas = ['台北市', '新北市', '桃園市', '台中市', '台南市', '高雄市', '宜蘭縣', '花蓮縣'];
-                    html += `
-                        <div class="form-group">
-                            <label class="form-label">駕照種類</label>
-                            <div class="radio-group">
-                                 <label class="radio-item"><input type="radio" name="ltype" ${state.joinData.licenseType === 'self' ? 'checked' : ''} onclick="state.joinData.licenseType='self'; render();"> 自用</label>
-                                 <label class="radio-item"><input type="radio" name="ltype" ${state.joinData.licenseType === 'pro' ? 'checked' : ''} onclick="state.joinData.licenseType='pro'; render();"> 職業</label>
-                            </div>
-                        </div>
-                         <div class="form-group">
-                            <label class="form-label">駕照類別 (可複選)</label>
-                            <div class="checkbox-list">
-                                <label class="checkbox-item ${state.joinData.licenses.includes('大貨車') ? 'checked' : ''}" onclick="toggleJoinLicense('大貨車')">
-                                    <input type="checkbox" ${state.joinData.licenses.includes('大貨車') ? 'checked' : ''}> 大貨車
-                                </label>
-                                <label class="checkbox-item ${state.joinData.licenses.includes('連結車') ? 'checked' : ''}" onclick="toggleJoinLicense('連結車')">
-                                    <input type="checkbox" ${state.joinData.licenses.includes('連結車') ? 'checked' : ''}> 連結車
-                                </label>
-                                <label class="checkbox-item ${state.joinData.licenses.includes('小客車') ? 'checked' : ''}" onclick="toggleJoinLicense('小客車')">
-                                    <input type="checkbox" ${state.joinData.licenses.includes('小客車') ? 'checked' : ''}> 小客車
-                                </label>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">可服務區域</label>
-                            <div class="tag-container">
-                                ${areas.map(a => `
-                                    <div class="tag ${state.joinData.areas.includes(a) ? 'selected' : ''}" onclick="toggleJoinArea('${a}')">${a}</div>
-                                `).join('')}
-                            </div>
-                        </div>
-                        <button class="btn-submit" onclick="setJoinStep(3)">下一步</button>
-                        <button class="btn-prev" onclick="setJoinStep(1)">上一步</button>
-                    `;
-                } else if (s === 3) {
-                    html += `
-                        <div class="form-group">
-                            <label class="form-label">工作起訖</label>
-                            <div class="date-range">
-                                <input type="date" class="date-input" value="${state.joinData.expStart}" onchange="state.joinData.expStart=this.value">
-                                <span>~</span>
-                                <input type="date" class="date-input" value="${state.joinData.expEnd}" onchange="state.joinData.expEnd=this.value">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">公司名稱</label>
-                            <input type="text" class="form-input" placeholder="請填寫公司名稱" value="${state.joinData.company}" oninput="state.joinData.company=this.value">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">工作內容</label>
-                            <textarea class="form-input" style="height:100px; resize:none;" placeholder="請簡述工作內容" oninput="state.joinData.jobDesc=this.value">${state.joinData.jobDesc}</textarea>
-                        </div>
-                        
-                        <div style="border:1px dashed #444; padding:15px; border-radius:12px; text-align:center; margin-bottom:20px; color:#888; cursor:pointer;">
-                            + 新增工作經驗
-                        </div>
-
-                        <button class="btn-submit" onclick="showModal('申請已送出！專人將會與您聯繫。'); exitForm();">送出申請</button>
-                        <button class="btn-prev" onclick="setJoinStep(2)">上一步</button>
-                    `;
-                }
-
+                html = `<div class="form-card"><div class="section-title">司機註冊</div><div class="step-tabs"><div class="step-tab ${s >= 1 ? 'active' : ''}">基本資料</div><div class="step-tab ${s >= 2 ? 'active' : ''}">駕照資訊</div><div class="step-tab ${s >= 3 ? 'active' : ''}">經歷</div></div>`;
+                if (s === 1) html += `<div class="form-group"><label class="form-label">姓名</label><input type="text" class="form-input" placeholder="請輸入全名" value="${state.joinData.name}" oninput="state.joinData.name=this.value"></div><div class="form-group"><label class="form-label">身分證字號</label><input type="text" class="form-input" placeholder="請輸入身分證字號" value="${state.joinData.id}" oninput="state.joinData.id=this.value"></div><div class="form-group"><label class="form-label">聯絡信箱</label><input type="email" class="form-input" placeholder="請輸入 E-mail" value="${state.joinData.email}" oninput="state.joinData.email=this.value"></div><div class="form-group"><label class="form-label">手機號碼</label><input type="tel" class="form-input" placeholder="0912345678" value="${state.joinData.phone}" oninput="state.joinData.phone=this.value"></div><div class="form-group"><div style="color:white; margin-bottom:8px; font-weight:bold;">身分證正面</div><div style="border:2px dashed #444; border-radius:8px; height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03);"><div style="font-size:24px; color:#666; margin-bottom:5px;">📷</div><div style="color:#888; font-size:12px;">點擊上傳照片</div></div></div><button class="btn-submit" onclick="setJoinStep(2)">下一步</button><button class="btn-prev" onclick="exitForm()">取消</button>`;
+                else if (s === 2) { const areas = ['台北市', '新北市', '桃園市', '台中市', '台南市', '高雄市', '宜蘭縣', '花蓮縣']; html += `<div class="form-group"><label class="form-label">駕照種類</label><div class="radio-group"><label class="radio-item"><input type="radio" name="ltype" ${state.joinData.licenseType === 'self' ? 'checked' : ''} onclick="state.joinData.licenseType='self'; render();"> 自用</label><label class="radio-item"><input type="radio" name="ltype" ${state.joinData.licenseType === 'pro' ? 'checked' : ''} onclick="state.joinData.licenseType='pro'; render();"> 職業</label></div></div><div class="form-group"><label class="form-label">駕照類別 (可複選)</label><div class="checkbox-list"><label class="checkbox-item ${state.joinData.licenses.includes('大貨車') ? 'checked' : ''}" onclick="toggleJoinLicense('大貨車')"><input type="checkbox" ${state.joinData.licenses.includes('大貨車') ? 'checked' : ''}> 大貨車</label><label class="checkbox-item ${state.joinData.licenses.includes('連結車') ? 'checked' : ''}" onclick="toggleJoinLicense('連結車')"><input type="checkbox" ${state.joinData.licenses.includes('連結車') ? 'checked' : ''}> 連結車</label><label class="checkbox-item ${state.joinData.licenses.includes('小客車') ? 'checked' : ''}" onclick="toggleJoinLicense('小客車')"><input type="checkbox" ${state.joinData.licenses.includes('小客車') ? 'checked' : ''}> 小客車</label></div></div><div class="form-group"><label class="form-label">可服務區域</label><div class="tag-container">${areas.map(a => `<div class="tag ${state.joinData.areas.includes(a) ? 'selected' : ''}" onclick="toggleJoinArea('${a}')">${a}</div>`).join('')}</div></div><button class="btn-submit" onclick="setJoinStep(3)">下一步</button><button class="btn-prev" onclick="setJoinStep(1)">上一步</button>`; }
+                else if (s === 3) html += `<div class="form-group"><label class="form-label">工作起訖</label><div style="display:flex; align-items:center; gap:10px;"><input type="date" class="form-input" value="${state.joinData.expStart}" onchange="state.joinData.expStart=this.value"><span style="color:#aaa;">~</span><input type="date" class="form-input" value="${state.joinData.expEnd}" onchange="state.joinData.expEnd=this.value"></div></div><div class="form-group"><label class="form-label">公司名稱</label><input type="text" class="form-input" placeholder="請填寫公司名稱" value="${state.joinData.company}" oninput="state.joinData.company=this.value"></div><div class="form-group"><label class="form-label">工作內容</label><textarea class="form-input" style="height:100px; resize:none;" placeholder="請簡述工作內容" oninput="state.joinData.jobDesc=this.value">${state.joinData.jobDesc}</textarea></div><div style="border:2px dashed #444; padding:15px; border-radius:8px; text-align:center; margin-bottom:20px; color:#888; cursor:pointer;">+ 新增工作經驗</div><button class="btn-submit" onclick="showModal('申請已送出！專人將會與您聯繫。'); exitForm();">送出申請</button><button class="btn-prev" onclick="setJoinStep(2)">上一步</button>`;
                 html += `</div>`;
             } else if (state.view === 'form') {
-                let stepHtml = '';
-                let title = '';
-                let subtext = '';
-
-                // Progress Bar (Linear)
-                const progressBar = `
-                    <div class="progress-container">
-                        <div class="progress-fill" style="width: ${(state.step / 5) * 100}%"></div>
-                    </div>
-                `;
-
-                // Step 1: Discount Method
-                if (state.step === 1) {
-                    title = '選擇優惠方式'; // Changed from '我要叫車'
-                    subtext = '請選擇一種優惠管道'; // Slightly updated subtext
-                    stepHtml = `
-                    <div class="grid-select">
-                        <div class="grid-card ${state.data.discountType === 'credit' ? 'selected' : ''}" onclick="setDiscountType('credit')">
-                            <div class="icon">💳</div>
-                            <span>信用卡優惠</span>
-                        </div>
-                        <div class="grid-card ${state.data.discountType === 'insurance' ? 'selected' : ''}" onclick="setDiscountType('insurance')">
-                            <div class="icon">📄</div>
-                            <span>保險優惠</span>
-                        </div>
-                        <div class="grid-card ${state.data.discountType === 'garage' ? 'selected' : ''}" onclick="setDiscountType('garage')">
-                            <div class="icon">🏠</div>
-                            <span>車廠優惠</span>
-                        </div>
-                        <div class="grid-card ${state.data.discountType === 'none' ? 'selected' : ''}" onclick="setDiscountType('none')">
-                            <div class="icon">👤</div>
-                            <span>無優惠</span>
-                        </div>
-                    </div>
-                `;
-                }
-                // ... (other steps logic remains same, we just need to update the final HTML block)
-
-                // Skip to the HTML construction block
-                // We need to match the context to replace the proper lines if we can't replace the whole function.
-                // Since this is a large function, let's just replace the HTML construction part at the end of the loop using a targeted replace.
-                // Wait, I need to update title='我要叫車' too. I'll split into two edits.
-
-                // Step 2: Detail Selection (Conditional)
+                const progressBar = `<div class="progress-container"><div class="progress-fill" style="width: ${(state.step / 5) * 100}%"></div></div>`;
+                let stepHtml = '', title = '', subtext = '';
+                if (state.step === 1) { title = '選擇優惠方式'; subtext = '請選擇一種優惠管道'; stepHtml = `<div class="grid-select"><div class="grid-card ${state.data.discountType === 'credit' ? 'selected' : ''}" onclick="setDiscountType('credit')"><div class="icon">💳</div><span>信用卡優惠</span></div><div class="grid-card ${state.data.discountType === 'insurance' ? 'selected' : ''}" onclick="setDiscountType('insurance')"><div class="icon">📄</div><span>保險優惠</span></div><div class="grid-card ${state.data.discountType === 'garage' ? 'selected' : ''}" onclick="setDiscountType('garage')"><div class="icon">🏠</div><span>車廠優惠</span></div><div class="grid-card ${state.data.discountType === 'none' ? 'selected' : ''}" onclick="setDiscountType('none')"><div class="icon">👤</div><span>無優惠</span></div></div>`; }
                 else if (state.step === 2) {
-                    if (state.data.discountType === 'insurance') {
-                        title = '選擇保險公司';
-                        const cos = ['台灣人壽', '新光人壽', '第一人壽', '富邦人壽', '國泰人壽', '南山人壽'];
-                        stepHtml = `<div class="detail-list">`;
-                        cos.forEach(c => {
-                            const isSel = state.data.discountDetail === c;
-                            stepHtml += `<div class="detail-item ${isSel ? 'selected' : ''}" onclick="state.data.discountDetail='${c}'; render();"><span>${c}</span></div>`;
-                        });
-                        stepHtml += `</div>`;
-                    } else if (state.data.discountType === 'garage') {
-                        title = '選擇車廠';
-                        const brands = ['TOYOTA', 'NISSAN', 'MAZDA', 'BMW', 'PORSCHE', 'BENZ'];
-                        stepHtml = `<div class="detail-list">`;
-                        brands.forEach(b => {
-                            const isSel = state.data.discountDetail === b;
-                            stepHtml += `<div class="detail-item ${isSel ? 'selected' : ''}" onclick="state.data.discountDetail='${b}'; render();">
-                                <img src="./icon_car_badge.png" alt="Icon">
-                                <span>${b}</span>
-                            </div>`;
-                        });
-                        stepHtml += `</div>`;
-                    } else if (state.data.discountType === 'credit') {
-                        title = '信用卡優惠';
-                        subtext = '選擇銀行並輸入卡號';
-                        const banks = ['中國信託', '國泰世華', '玉山銀行', '台新銀行', '花旗銀行'];
-                        stepHtml = `
-                        <div class="form-group">
-                            <label class="form-label">信用卡號</label>
-                            <input type="text" class="form-input" placeholder="請輸入信用卡號" value="${state.data.cardNumber}" oninput="state.data.cardNumber=this.value">
-                        </div>
-                        <label class="form-label" style="margin-bottom:10px; display:block;">選擇發卡銀行</label>
-                        <div class="detail-list">
-                    `;
-                        banks.forEach(b => {
-                            const isSel = state.data.discountDetail === b;
-                            stepHtml += `<div class="detail-item ${isSel ? 'selected' : ''}" onclick="state.data.discountDetail='${b}'; render();">
-                                <img src="./icon_card.png" alt="Icon">
-                                <span>${b}</span>
-                            </div>`;
-                        });
-                        stepHtml += `</div>`;
-                    }
-                }
-                // Step 3: Basic Info
-                else if (state.step === 3) {
-                    title = '填寫基本資料';
-                    stepHtml = `
-                    <div class="form-group">
-                        <label class="form-label">姓名</label>
-                        <input type="text" class="form-input" placeholder="請輸入全名" value="${state.data.name}" oninput="state.data.name=this.value">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">性別</label>
-                        <div class="radio-group">
-                             <label class="radio-item"><input type="radio" name="gender" ${state.data.gender === 'male' ? 'checked' : ''} onclick="state.data.gender='male'"> 男</label>
-                             <label class="radio-item"><input type="radio" name="gender" ${state.data.gender === 'female' ? 'checked' : ''} onclick="state.data.gender='female'"> 女</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">聯絡電話</label>
-                        <input type="tel" class="form-input" placeholder="0912345678" value="${state.data.phone}" oninput="state.data.phone=this.value">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">車號</label>
-                        <input type="text" class="form-input" placeholder="ABC-1234" value="${state.data.plate}" oninput="state.data.plate=this.value">
-                    </div>
-                `;
-                }
-                // Step 4: Problems
-                else if (state.step === 4) {
-                    title = '車輛故障情境';
-                    const probs = ['我方車子卡死水溝/卡死山路', '我方車子故障', '事故', '爆胎', '沒油/沒電'];
-                    stepHtml = `<div class="checkbox-list">`;
-                    probs.forEach(p => {
-                        const isChecked = state.data.problems.includes(p);
-                        stepHtml += `
-                        <div class="checkbox-item ${isChecked ? 'checked' : ''}" onclick="toggleProblem('${p}')">
-                            <input type="checkbox" ${isChecked ? 'checked' : ''}>
-                            <span>${p}</span>
-                        </div>
-                    `;
-                    });
-                    stepHtml += `</div>`;
-                }
-                // Step 5: Location
-                else if (state.step === 5) {
-                    title = '道路救援地點';
-                    stepHtml = `
-                    <div class="form-group">
-                        <div class="radio-group">
-                             <label class="radio-item"><input type="radio" name="loctype" checked> 街道道路</label>
-                             <label class="radio-item"><input type="radio" name="loctype"> 國道</label>
-                             <label class="radio-item"><input type="radio" name="loctype"> 山區</label>
-                        </div>
-                    </div>
-                    <div class="map-placeholder">地圖載入中...</div>
-                    <div class="form-group">
-                         <input type="text" class="form-input" value="${state.data.address}" placeholder="地址或定位" oninput="state.data.address=this.value">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">停放位置</label>
-                        <div class="radio-group">
-                             <label class="radio-item"><input type="radio" name="floor" checked> 平面</label>
-                             <label class="radio-item"><input type="radio" name="floor"> 地下室</label>
-                             <label class="radio-item"><input type="radio" name="floor"> 立體停車場</label>
-                        </div>
-                    </div>
-                `;
-                }
-
-                html = `
-                <div class="form-card">
-                    <div class="section-title">我要拖車</div>
-                    <div style="text-align:center; color:var(--color-primary); font-size:18px; margin-bottom:15px; font-weight:bold;">${title}</div>
-                    ${progressBar}
-                    ${subtext ? `<div class="step-subtext">${subtext}</div>` : ''}
-                    <div style="flex:1; overflow-y:auto;">${stepHtml}</div>
-                    <button class="btn-submit" onclick="nextStep()">${state.step === 5 ? '送出申請' : '下一步'}</button>
-                    ${state.step > 1 ? '<button class="btn-prev" onclick="prevStep()">上一步</button>' : '<button class="btn-prev" onclick="exitForm()">回首頁</button>'}
-                </div>
-            `;
+                    if (state.data.discountType === 'insurance') { title = '選擇保險公司'; stepHtml = `<div class="detail-list">${['台灣人壽', '新光人壽', '第一人壽', '富邦人壽', '國泰人壽', '南山人壽'].map(c => `<div class="detail-item ${state.data.discountDetail === c ? 'selected' : ''}" onclick="state.data.discountDetail='${c}'; render();"><span>${c}</span></div>`).join('')}</div>`; }
+                    else if (state.data.discountType === 'garage') { title = '選擇車廠'; stepHtml = `<div class="detail-list">${['TOYOTA', 'NISSAN', 'MAZDA', 'BMW', 'PORSCHE', 'BENZ'].map(b => `<div class="detail-item ${state.data.discountDetail === b ? 'selected' : ''}" onclick="state.data.discountDetail='${b}'; render();"><img src="./icon_car_badge.png" onerror="this.src='https://placehold.co/40x40?text=Logo'"><span>${b}</span></div>`).join('')}</div>`; }
+                    else if (state.data.discountType === 'credit') { title = '信用卡優惠'; subtext = '選擇銀行並輸入卡號'; stepHtml = `<div class="form-group"><label class="form-label">信用卡號</label><input type="text" class="form-input" placeholder="請輸入信用卡號" value="${state.data.cardNumber}" oninput="state.data.cardNumber=this.value"></div><label class="form-label" style="margin-bottom:10px; display:block;">選擇發卡銀行</label><div class="detail-list">${['中國信託', '國泰世華', '玉山銀行', '台新銀行', '花旗銀行'].map(b => `<div class="detail-item ${state.data.discountDetail === b ? 'selected' : ''}" onclick="state.data.discountDetail='${b}'; render();"><img src="./icon_card.png" onerror="this.src='https://placehold.co/40x40?text=Card'"><span>${b}</span></div>`).join('')}</div>`; }
+                } else if (state.step === 3) { title = '填寫基本資料'; stepHtml = `<div class="form-group"><label class="form-label">姓名</label><input type="text" class="form-input" placeholder="請輸入全名" value="${state.data.name}" oninput="state.data.name=this.value"></div><div class="form-group"><label class="form-label">性別</label><div class="radio-group"><label class="radio-item"><input type="radio" name="gender" ${state.data.gender === 'male' ? 'checked' : ''} onclick="state.data.gender='male'"> 男</label><label class="radio-item"><input type="radio" name="gender" ${state.data.gender === 'female' ? 'checked' : ''} onclick="state.data.gender='female'"> 女</label></div></div><div class="form-group"><label class="form-label">聯絡電話</label><input type="tel" class="form-input" placeholder="0912345678" value="${state.data.phone}" oninput="state.data.phone=this.value"></div><div class="form-group"><label class="form-label">車號</label><input type="text" class="form-input" placeholder="ABC-1234" value="${state.data.plate}" oninput="state.data.plate=this.value"></div>`; }
+                else if (state.step === 4) { title = '車輛故障情境'; stepHtml = `<div class="checkbox-list">${['我方車子卡死水溝/卡死山路', '我方車子故障', '事故', '爆胎', '沒油/沒電', '車鑰匙反鎖', '代客送油/水'].map(p => `<div class="checkbox-item ${state.data.problems.includes(p) ? 'checked' : ''}" onclick="toggleProblem('${p}')"><div style="display:flex; align-items:center;"><input type="checkbox" ${state.data.problems.includes(p) ? 'checked' : ''} style="margin-right:10px;"><span>${p}</span></div></div>`).join('')}</div>`; }
+                else if (state.step === 5) { title = '道路救援地點'; stepHtml = `<div class="form-group"><div class="radio-group"><label class="radio-item"><input type="radio" name="loctype" checked> 街道道路</label><label class="radio-item"><input type="radio" name="loctype"> 國道</label><label class="radio-item"><input type="radio" name="loctype"> 山區</label></div></div><div class="map-placeholder">地圖載入中...</div><div class="form-group"><input type="text" class="form-input" value="${state.data.address}" placeholder="地址或定位" oninput="state.data.address=this.value"></div><div class="form-group"><label class="form-label">停放位置</label><div class="radio-group"><label class="radio-item"><input type="radio" name="floor" checked> 平面</label><label class="radio-item"><input type="radio" name="floor"> 地下室</label><label class="radio-item"><input type="radio" name="floor"> 立體停車場</label></div></div>`; }
+                html = `<div class="form-card"><div class="section-title">我要拖車</div><div style="text-align:center; color:var(--color-primary-start); font-size:18px; margin-bottom:15px; font-weight:bold;">${title}</div>${progressBar}${subtext ? `<div style="text-align:center; color:#888; margin-bottom:20px; font-size:14px; margin-top:-15px;">${subtext}</div>` : ''}<div style="flex:1; overflow-y:auto; padding-bottom:10px;">${stepHtml}</div><button class="btn-submit" onclick="nextStep()">${state.step === 5 ? '送出申請' : '下一步'}</button>${state.step > 1 ? '<button class="btn-prev" onclick="prevStep()">上一步</button>' : '<button class="btn-prev" onclick="exitForm()">回首頁</button>'}</div>`;
             }
-
             container.innerHTML = html;
         }
-
-        // Modal Logic
-        function showModal(msg) {
-            document.getElementById('modal-msg').innerText = msg;
-            document.getElementById('custom-modal').classList.add('active');
-        }
-
-        function closeModal() {
-            document.getElementById('custom-modal').classList.remove('active');
-        }
-
-        // Logic
-        function startForm() {
-            state.view = 'form';
-            state.step = 1; // Start at Discount Selection
-
-            state.data = {
-                ...state.data,
-                discountType: '',
-                discountDetail: '',
-                cardNumber: ''
-            }
-            render();
-        }
-
-        function startInquiry() {
-            state.view = 'inquiry';
-            state.inquiryResult = false;
-            render();
-        }
-
-        function doInquiry() {
-            if (!state.data.searchPhone || !state.data.searchPlate) {
-                showModal('請輸入手機號碼與車號');
-                return;
-            }
-
-            const orders = JSON.parse(localStorage.getItem('towing_orders') || '[]');
-            let found = orders.find(o => o.phone === state.data.searchPhone && o.plate === state.data.searchPlate);
-
-            // Simulation Mode: If not found, create a mock one on the fly
-            if (!found) {
-                found = {
-                    caseId: 'SIM' + Math.floor(Math.random() * 10000),
-                    name: '測試車主',
-                    phone: state.data.searchPhone,
-                    plate: state.data.searchPlate,
-                    discountType: 'credit',
-                    discountDetail: '模擬銀行',
-                    locationType: '街道道路',
-                    address: '台北市信義區測試路一段',
-                    problems: ['模擬故障'],
-                    status: 'dispatched'
-                };
-            }
-
-            state.inquiryResult = found;
-            render();
-        }
-
-        function exitForm() {
-            state.view = 'home';
-            render();
-        }
-
-        function setDiscountType(type) {
-            state.data.discountType = type;
-            render();
-        }
-
-        function toggleProblem(p) {
-            if (state.data.problems.includes(p)) {
-                state.data.problems = state.data.problems.filter(x => x !== p);
-            }
-
-            else {
-                state.data.problems.push(p);
-            }
-
-            render();
-        }
-
-        function nextStep() {
-
-            // Validation logic could go here
-            if (state.step === 1 && !state.data.discountType) {
-                showModal('請選擇優惠方式');
-                return;
-            }
-
-            if (state.step === 2 && state.data.discountType === 'credit') {
-                if (!state.data.cardNumber) {
-                    showModal('請輸入信用卡號');
-                    return;
-                }
-
-                if (!state.data.discountDetail) {
-                    showModal('請選擇銀行');
-                    return;
-                }
-            }
-
-            let targetStep = state.step;
-
-            if (state.step === 1) {
-
-                // Logic for next step based on type
-                if (state.data.discountType === 'none') {
-                    targetStep = 3; // Skip Detail, go to Basic
-                }
-
-                else {
-                    targetStep = 2; // Go to Detail
-                }
-            }
-
-            else if (state.step === 2) {
-                targetStep = 3; // Go to Basic
-            }
-
-            else if (state.step === 3) {
-                targetStep = 4; // Go to Problems
-            }
-
-            else if (state.step === 4) {
-                targetStep = 5; // Go to Location
-            }
-
-            else if (state.step === 5) {
-                // Submit Mock Logic
-                const caseId = 'C' + Date.now().toString().slice(-6);
-                const orderData = {
-                    ...state.data,
-                    caseId: caseId,
-                    status: 'searching', // searching, dispatched, arrived, towing, done
-                    timestamp: new Date().toISOString()
-                };
-
-                // Save to LocalStorage (Mock Backend)
-                const orders = JSON.parse(localStorage.getItem('towing_orders') || '[]');
-                orders.push(orderData);
-                localStorage.setItem('towing_orders', JSON.stringify(orders));
-
-                showModal(`申請已送出！\n您的案件編號為：${caseId}\n\n不用擔心忘記，稍後可用「手機+車號」查詢進度。`);
-                exitForm();
-                return;
-            }
-
-            state.step = targetStep;
-            render();
-        }
-
-        function prevStep() {
-            let targetStep = state.step - 1;
-
-            // Skip Detail if coming back to Step 1 from Step 3 (if type was none)
-            if (state.step === 3 && state.data.discountType === 'none') {
-                targetStep = 1;
-            }
-
-            if (targetStep < 1) {
-                exitForm();
-            }
-
-            else {
-                state.step = targetStep;
-                render();
-            }
-        }
-
-        // Join Driver Logic
-        function startJoin() {
-            state.view = 'join';
-            state.joinData.step = 1;
-            render();
-            // Close sidebar if open
-            const sidebar = document.querySelector('.sidebar');
-            if (sidebar.classList.contains('active')) toggleSidebar();
-        }
-
-        function setJoinStep(s) {
-            state.joinData.step = s;
-            render();
-        }
-
-        function toggleJoinLicense(lic) {
-            const idx = state.joinData.licenses.indexOf(lic);
-            if (idx >= 0) state.joinData.licenses.splice(idx, 1);
-            else state.joinData.licenses.push(lic);
-            render();
-        }
-
-        function toggleJoinArea(area) {
-            const idx = state.joinData.areas.indexOf(area);
-            if (idx >= 0) state.joinData.areas.splice(idx, 1);
-            else state.joinData.areas.push(area);
-            render();
-        }
-
-        // Init
+        function startForm() { state.view = 'form'; state.step = 1; render(); }
+        function startInquiry() { state.view = 'inquiry'; state.inquiryResult = false; render(); }
+        function doInquiry() { if (!state.data.searchPhone || !state.data.searchPlate) return showModal('請輸入手機號碼與車號'); const found = (JSON.parse(localStorage.getItem('towing_orders') || '[]').find(o => o.phone === state.data.searchPhone && o.plate === state.data.searchPlate)) || { caseId: 'SIM' + Math.floor(Math.random() * 10000), name: '測試車主', phone: state.data.searchPhone, plate: state.data.searchPlate, discountType: 'credit', discountDetail: '模擬銀行', locationType: '街道道路', address: '台北市信義區測試路一段', problems: ['模擬故障'], status: 'dispatched' }; state.inquiryResult = found; render(); }
+        function exitForm() { state.view = 'home'; render(); }
+        function setDiscountType(type) { state.data.discountType = type; render(); }
+        function toggleProblem(p) { if (state.data.problems.includes(p)) state.data.problems = state.data.problems.filter(x => x !== p); else state.data.problems.push(p); render(); }
+        function nextStep() { if (state.step === 1 && !state.data.discountType) return showModal('請選擇優惠方式'); let next = state.step; if (state.step === 1) next = state.data.discountType === 'none' ? 3 : 2; else if (state.step < 5) next++; else { const caseId = 'C' + Date.now().toString().slice(-6); showModal(`申請已送出！\n案件編號：${caseId}`); return exitForm(); } state.step = next; render(); }
+        function prevStep() { let prev = state.step - 1; if (state.step === 3 && state.data.discountType === 'none') prev = 1; if (prev < 1) exitForm(); else { state.step = prev; render(); } }
+        function startJoin() { state.view = 'join'; state.joinData.step = 1; render(); }
+        function setJoinStep(s) { state.joinData.step = s; render(); }
+        function toggleJoinLicense(lic) { const i = state.joinData.licenses.indexOf(lic); if (i >= 0) state.joinData.licenses.splice(i, 1); else state.joinData.licenses.push(lic); render(); }
+        function toggleJoinArea(a) { const i = state.joinData.areas.indexOf(a); if (i >= 0) state.joinData.areas.splice(i, 1); else state.joinData.areas.push(a); render(); }
         render();
     </script>
 </body>
