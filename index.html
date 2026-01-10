@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拜拖拜拖 Towing Service</title>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --color-primary: #FFD700;
+            --color-background: #000000;
+            --color-surface: #1E1E1E;
+            --color-input-bg: #2C2C2C;
+            --color-text: #FFFFFF;
+            --color-text-secondary: #AAAAAA;
+            --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            --header-height: 80px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            font-family: var(--font-family);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        #app {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--color-background);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            /* Prevent horizontal scroll for sidebar */
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            background-color: var(--color-surface);
+            height: var(--header-height);
+            position: relative;
+            z-index: 100;
+        }
+
+        .menu-btn {
+            background: #333;
+            border: none;
+            color: var(--color-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .logo-container {
+            position: absolute;
+            left: 0;
+            right: 0;
+            text-align: center;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .logo-img {
+            height: 70px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.3));
+        }
+
+        .join-btn {
+            background: transparent;
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            z-index: 10;
+            white-space: nowrap;
+        }
+
+        /* Sidebar Styles */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 900;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            /* Hide by default */
+            width: 280px;
+            height: 100%;
+            background: var(--color-surface);
+            z-index: 1000;
+            transition: left 0.3s ease-out;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .sidebar-link {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-link span {
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        /* Hero & Home */
+        .hero {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--color-background);
+        }
+
+        .hero img {
+            width: 100%;
+            border-radius: 0;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .hero-text {
+            color: white;
+            font-size: 16px;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Action Buttons */
+        .action-container {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            justify-content: center;
+            padding-bottom: 40px;
+        }
+
+        .action-btn {
+            width: 45%;
+            aspect-ratio: 1;
+            border-radius: 24px;
+            border: none;
+            font-size: 20px;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s;
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: black;
+        }
+
+        .btn-secondary {
+            background-color: #1E1E1E;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        /* Form Container */
+        .form-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-background);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .form-card {
+            background: var(--color-surface);
+            margin: 16px;
+            border-radius: 16px;
+            padding: 24px 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #333;
+        }
+
+        /* Input Styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: var(--color-input-bg);
+            border: 1px solid #444;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--color-primary);
+        }
+
+        /* Radio & Checkbox */
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #ddd;
+        }
+
+        .radio-item input[type="radio"] {
+            accent-color: var(--color-primary);
+            width: 18px;
+            height: 18px;
+        }
+
+        .checkbox-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: var(--color-input-bg);
+            border-radius: 8px;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .checkbox-item.checked {
+            border-color: var(--color-primary);
+            background: #3a3a20;
+        }
+
+        .checkbox-item input {
+            accent-color: var(--color-primary);
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+        }
+
+        /* Map Placeholder */
+        .map-placeholder {
+            width: 100%;
+            height: 150px;
+            background-color: #333;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #888;
+            margin-bottom: 16px;
+            border: 1px solid #444;
+        }
+
+        /* Discount / Grid Items */
+        .grid-select {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .grid-card {
+            background: #2C2C2C;
+            /* Dark style */
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            height: 140px;
+            transition: all 0.2s;
+        }
+
+        .grid-card.selected {
+            background: #3A3A20;
+            border-color: var(--color-primary);
+        }
+
+        .grid-card .icon {
+            font-size: 32px;
+            color: var(--color-primary);
+        }
+
+        .grid-card span {
+            font-weight: bold;
+            color: white;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        /* Detail List Items (Insurance, Banks) */
+        .detail-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .detail-item {
+            background: #2C2C2C;
+            /* Dark background */
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            height: 100px;
+        }
+
+        .detail-item.selected {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 10px var(--color-primary);
+        }
+
+        .detail-item span {
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* Case Inquiry Styles */
+        .inquiry-card {
+            background: #2C2C2C;
+            border-radius: 16px;
+            overflow: hidden;
+            color: white;
+            margin-top: 20px;
+            border: 1px solid #444;
+        }
+
+        .inquiry-header {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #444;
+            gap: 12px;
+        }
+
+        .driver-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #555;
+            object-fit: cover;
+        }
+
+        .inquiry-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid #444;
+        }
+
+        .inquiry-cell {
+            padding: 12px;
+            border-right: 1px solid #444;
+            border-bottom: 1px solid #444;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .inquiry-cell:nth-child(even) {
+            border-right: none;
+        }
+
+        .cell-label {
+            font-size: 12px;
+            color: #ccc;
+            font-weight: bold;
+        }
+
+        .cell-value {
+            font-size: 14px;
+            font-weight: 900;
+            color: white;
+        }
+
+        .status-section {
+            background: var(--color-primary);
+            color: black;
+            padding: 16px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .inquiry-actions {
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .pay-btn {
+            background: var(--color-primary);
+            color: black;
+            border: none;
+            padding: 8px 30px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: auto;
+            border-top: 1px solid #333;
+            padding: 20px;
+            background: var(--color-surface);
+        }
+
+        /* Removed Footer Links as they moved to Sidebar */
+        /* .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; } */
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-btn {
+            background: #333;
+            color: white;
+            padding: 10px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #444;
+        }
+
+        .contact-icon {
+            background: var(--color-primary);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: black;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .btn-submit {
+            background: var(--color-primary);
+            color: black;
+            font-weight: 900;
+            padding: 16px;
+            border-radius: 30px;
+            border: none;
+            width: 100%;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn-prev {
+            background: #444;
+            color: white;
+            padding: 16px;
+            border-radius: 30px;
+            border: none;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* Insurance Grid */
+        /* .insurance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .insurance-item {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 100px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .insurance-item.selected {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 10px var(--color-primary);
+        }
+
+        .insurance-item img {
+            max-width: 80%;
+            max-height: 40px;
+        } */
+
+        /* Service Section */
+        .service-section {
+            background: var(--color-background);
+            padding-bottom: 40px;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .service-section-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* Decorative lines around title */
+        .service-section-title::before,
+        .service-section-title::after {
+            content: '';
+            display: inline-block;
+            width: 30px;
+            height: 2px;
+            background: var(--color-primary);
+            vertical-align: middle;
+            margin: 0 10px;
+        }
+
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .service-card {
+            background: #2C2C2C;
+            border: 1px solid #444;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-icon-img {
+            width: 80px;
+            height: 60px;
+            object-fit: contain;
+            filter: invert(1);
+            mix-blend-mode: screen;
+        }
+
+        .service-card h3 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--color-primary);
+        }
+
+        .service-card p {
+            margin: 0;
+            font-size: 14px;
+            color: #ccc;
+            font-weight: bold;
+        }
+
+        .btn-more {
+            background: var(--color-primary);
+            border: none;
+            color: black;
+            padding: 8px 40px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-more::before {
+            content: '➜';
+            background: black;
+            color: var(--color-primary);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+        }
+
+        /* Update Detail Item for Icon Support */
+        .detail-item img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            margin-bottom: 5px;
+            filter: invert(1);
+            mix-blend-mode: screen;
+        }
+
+        .step-indicator {
+            text-align: center;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .step-subtext {
+            text-align: center;
+            color: #888;
+            margin-bottom: 20px;
+            font-size: 14px;
+            margin-top: -15px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--color-text);
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 1px solid var(--color-primary);
+            padding: 10px;
+            border-radius: 8px;
+            background: var(--color-surface);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="app">
+        <header>
+            <button class="menu-btn" onclick="toggleSidebar()">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <div class="logo-container" onclick="exitForm()">
+                <img src="./logo.png" alt="拜拖拜拖" class="logo-img">
+            </div>
+            <button class="join-btn">加入司機</button>
+        </header>
+
+        <!-- Sidebar Overlay & Menu -->
+        <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <button class="close-btn" onclick="toggleSidebar()">✕</button>
+            </div>
+            <!-- Moved Footer Links Here -->
+            <a href="#" class="sidebar-link"><span>➜</span> 關於我們</a>
+            <a href="#" class="sidebar-link"><span>➜</span> 加入司機</a>
+            <a href="#" class="sidebar-link"><span>➜</span> 最新消息</a>
+            <a href="#" class="sidebar-link"><span>➜</span> 版權聲明</a>
+            <a href="#" class="sidebar-link"><span>➜</span> 價目表</a>
+        </div>
+
+        <!-- Content Area -->
+        <div id="content-area" style="flex: 1; display: flex; flex-direction: column;">
+            <!-- Will be populated by render() -->
+        </div>
+
+        <!-- Footer (Static across views) -->
+        <div class="footer">
+            <div class="contact-info">
+                <div class="contact-btn">
+                    <div class="contact-icon">📞</div>
+                    <span style="flex:1; text-align: center; font-weight: bold;">0800-366-995</span>
+                </div>
+                <div class="contact-btn">
+                    <div class="contact-icon">📱</div>
+                    <span style="flex:1; text-align: center; font-weight: bold;">0966-339-339</span>
+                    <span style="color:#00C300; font-weight:900;">LINE</span>
+                </div>
+                <div class="contact-btn">
+                    <div class="contact-icon">✉</div>
+                    <span style="flex:1; text-align: center; font-size: 12px;">service@carbus.com.tw</span>
+                    <span style="color:#0084FF; font-weight:900;">FB</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State
+        const state = {
+            view: 'home', // 'home' | 'form' | 'inquiry'
+            step: 1, // 1: DiscountType, 2: DiscountDetail, 3: BasicInfo, 4: Problems, 5: Location
+            inquiryResult: false,
+            data: {
+                discountType: '', // 'credit', 'insurance', 'garage', 'none'
+                discountDetail: '', // Bank name, Insurance Co, Brand
+                cardNumber: '',
+                caseId: '',
+                searchPlate: '',
+                name: '',
+                gender: 'male',
+                phone: '',
+                plate: '',
+                problems: [],
+                locationType: 'street',
+                address: '',
+                floor: 'ground'
+            }
+        };
+
+        // Sidebar
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('active');
+            document.querySelector('.sidebar-overlay').classList.toggle('active');
+        }
+
+        // Render logic
+        function render() {
+            const container = document.getElementById('content-area');
+            let html = '';
+
+            if (state.view === 'home') {
+                html = `
+                <div class="hero">
+                    <img src="./hero-bg.png" alt="Roadside Assistance">
+                    <div class="hero-text">快速道路救援服務</div>
+                    <div class="action-container">
+                        <button class="action-btn btn-primary" onclick="startForm()">我要拖車</button>
+                        <button class="action-btn btn-secondary" onclick="startInquiry()">案件查詢</button>
+                    </div>
+                </div>
+                
+                <div class="service-section">
+                    <div class="service-section-title">服務項目</div>
+                    <div class="service-list">
+                        <div class="service-card">
+                            <img src="./icon_roadside.png" class="service-icon-img">
+                            <h3>道路救援</h3>
+                            <p>服務收費 1200 元起 | 24小時隨時服務</p>
+                            <button class="btn-more">了解更多</button>
+                        </div>
+                        <div class="service-card">
+                            <img src="./icon_basement.png" class="service-icon-img">
+                            <h3>地下室拖吊</h3>
+                            <p>地下室作業，高度限制1.8米以上皆可服務</p>
+                            <button class="btn-more">了解更多</button>
+                        </div>
+                        <div class="service-card">
+                            <img src="./icon_delivery.png" class="service-icon-img">
+                            <h3>車輛配送</h3>
+                            <p>全車載運長途方案</p>
+                            <button class="btn-more">了解更多</button>
+                        </div>
+                        <div class="service-card">
+                            <img src="./icon_supercar.png" class="service-icon-img">
+                            <h3>超跑運送</h3>
+                            <p>高單價車輛運送</p>
+                            <button class="btn-more">了解更多</button>
+                        </div>
+                        <div class="service-card">
+                            <img src="./icon_motorcycle.png" class="service-icon-img">
+                            <h3>機車救援</h3>
+                            <p>機車道路救援拖運服務，搬運中使用機用固定架，避免車輛二次傷害</p>
+                            <button class="btn-more">了解更多</button>
+                        </div>
+                        <div class="service-card">
+                            <img src="./icon_repair.png" class="service-icon-img">
+                            <h3>車輛維修</h3>
+                            <p>汽車維修、電瓶更換、二手胎、補胎、鈑金烤漆、更換玻璃</p>
+                            <button class="btn-more">了解更多</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            } else if (state.view === 'inquiry') {
+                html = `
+                <div class="form-card">
+                    <div class="section-title">案件查詢<br><span style="font-size:12px; font-weight:normal; color:#aaa;">Case Status Inquiries</span></div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">處理編號</label>
+                        <input type="text" class="form-input" placeholder="請輸入編號" value="${state.data.caseId}" oninput="state.data.caseId=this.value">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">車號</label>
+                        <input type="text" class="form-input" placeholder="請輸入車號" value="${state.data.searchPlate}" oninput="state.data.searchPlate=this.value">
+                    </div>
+
+                    <button class="btn-submit" style="margin-bottom:20px;" onclick="doInquiry()">查詢</button>
+
+                    ${state.inquiryResult ? `
+                        <div class="inquiry-card">
+                            <div class="inquiry-header">
+                                <div class="driver-avatar"></div> <!-- Placeholder for avatar -->
+                                <div style="flex:1;">
+                                    <div style="font-weight:bold;">王小明 (司機)</div>
+                                    <div style="font-size:12px; color:#666;">好評率 98%</div>
+                                </div>
+                                <div style="font-weight:900; font-size:18px;">NT$2,500</div>
+                            </div>
+                            <div class="inquiry-grid">
+                                <div class="inquiry-cell">
+                                    <span class="cell-label">付款金額</span>
+                                    <span class="cell-value">NT$3,000</span>
+                                </div>
+                                <div class="inquiry-cell">
+                                    <span class="cell-label">發票號碼</span>
+                                    <span class="cell-value">HJ209912</span>
+                                </div>
+                                <div class="inquiry-cell">
+                                    <span class="cell-label">發票狀態</span>
+                                    <span class="cell-value">未開立</span>
+                                </div>
+                                <div class="inquiry-cell">
+                                    <span class="cell-label">付款狀態</span>
+                                    <span class="cell-value">未付款</span>
+                                </div>
+                            </div>
+                            <div class="inquiry-actions">
+                                <button class="pay-btn">付款</button>
+                            </div>
+                            <div class="status-section">
+                                處理中...
+                            </div>
+                            <div class="map-placeholder" style="margin:0; border-radius:0; height:200px; border:none;">
+                                <!-- Map Mock -->
+                                <div style="position:relative; width:100%; height:100%;">
+                                    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); color:#aaa;">地圖顯示車輛位置</div>
+                                </div>
+                            </div>
+                        </div>
+                    ` : ''}
+                    
+                    <button class="btn-prev" onclick="exitForm()">回首頁</button>
+                </div>
+             `;
+            } else if (state.view === 'form') {
+                let stepHtml = '';
+                let title = '';
+                let subtext = '';
+
+                // Step 1: Discount Method
+                if (state.step === 1) {
+                    title = '我要叫車';
+                    subtext = '選擇優惠方式';
+                    stepHtml = `
+                    <div class="grid-select">
+                        <div class="grid-card ${state.data.discountType === 'credit' ? 'selected' : ''}" onclick="setDiscountType('credit')">
+                            <div class="icon">💳</div>
+                            <span>信用卡優惠</span>
+                        </div>
+                        <div class="grid-card ${state.data.discountType === 'insurance' ? 'selected' : ''}" onclick="setDiscountType('insurance')">
+                            <div class="icon">📄</div>
+                            <span>保險優惠</span>
+                        </div>
+                        <div class="grid-card ${state.data.discountType === 'garage' ? 'selected' : ''}" onclick="setDiscountType('garage')">
+                            <div class="icon">🏠</div>
+                            <span>車廠優惠</span>
+                        </div>
+                        <div class="grid-card ${state.data.discountType === 'none' ? 'selected' : ''}" onclick="setDiscountType('none')">
+                            <div class="icon">👤</div>
+                            <span>無優惠</span>
+                        </div>
+                    </div>
+                `;
+                }
+                // Step 2: Detail Selection (Conditional)
+                else if (state.step === 2) {
+                    if (state.data.discountType === 'insurance') {
+                        title = '選擇保險公司';
+                        const cos = ['台灣人壽', '新光人壽', '第一人壽', '富邦人壽', '國泰人壽', '南山人壽'];
+                        stepHtml = `<div class="detail-list">`;
+                        cos.forEach(c => {
+                            const isSel = state.data.discountDetail === c;
+                            stepHtml += `<div class="detail-item ${isSel ? 'selected' : ''}" onclick="state.data.discountDetail='${c}'; render();"><span>${c}</span></div>`;
+                        });
+                        stepHtml += `</div>`;
+                    } else if (state.data.discountType === 'garage') {
+                        title = '選擇車廠';
+                        const brands = ['TOYOTA', 'NISSAN', 'MAZDA', 'BMW', 'PORSCHE', 'BENZ'];
+                        stepHtml = `<div class="detail-list">`;
+                        brands.forEach(b => {
+                            const isSel = state.data.discountDetail === b;
+                            stepHtml += `<div class="detail-item ${isSel ? 'selected' : ''}" onclick="state.data.discountDetail='${b}'; render();">
+                                <img src="./icon_car_badge.png" alt="Icon">
+                                <span>${b}</span>
+                            </div>`;
+                        });
+                        stepHtml += `</div>`;
+                    } else if (state.data.discountType === 'credit') {
+                        title = '信用卡優惠';
+                        subtext = '選擇銀行並輸入卡號';
+                        const banks = ['中國信託', '國泰世華', '玉山銀行', '台新銀行', '花旗銀行'];
+                        stepHtml = `
+                        <div class="form-group">
+                            <label class="form-label">信用卡號</label>
+                            <input type="text" class="form-input" placeholder="請輸入信用卡號" value="${state.data.cardNumber}" oninput="state.data.cardNumber=this.value">
+                        </div>
+                        <label class="form-label" style="margin-bottom:10px; display:block;">選擇發卡銀行</label>
+                        <div class="detail-list">
+                    `;
+                        banks.forEach(b => {
+                            const isSel = state.data.discountDetail === b;
+                            stepHtml += `<div class="detail-item ${isSel ? 'selected' : ''}" onclick="state.data.discountDetail='${b}'; render();">
+                                <img src="./icon_card.png" alt="Icon">
+                                <span>${b}</span>
+                            </div>`;
+                        });
+                        stepHtml += `</div>`;
+                    }
+                }
+                // Step 3: Basic Info
+                else if (state.step === 3) {
+                    title = '填寫基本資料';
+                    stepHtml = `
+                    <div class="form-group">
+                        <label class="form-label">姓名</label>
+                        <input type="text" class="form-input" placeholder="請輸入全名" value="${state.data.name}" oninput="state.data.name=this.value">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">性別</label>
+                        <div class="radio-group">
+                             <label class="radio-item"><input type="radio" name="gender" ${state.data.gender === 'male' ? 'checked' : ''} onclick="state.data.gender='male'"> 男</label>
+                             <label class="radio-item"><input type="radio" name="gender" ${state.data.gender === 'female' ? 'checked' : ''} onclick="state.data.gender='female'"> 女</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">聯絡電話</label>
+                        <input type="tel" class="form-input" placeholder="0912345678" value="${state.data.phone}" oninput="state.data.phone=this.value">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">車號</label>
+                        <input type="text" class="form-input" placeholder="ABC-1234" value="${state.data.plate}" oninput="state.data.plate=this.value">
+                    </div>
+                `;
+                }
+                // Step 4: Problems
+                else if (state.step === 4) {
+                    title = '車輛故障情境';
+                    const probs = ['我方車子卡死水溝/卡死山路', '我方車子故障', '事故', '爆胎', '沒油/沒電'];
+                    stepHtml = `<div class="checkbox-list">`;
+                    probs.forEach(p => {
+                        const isChecked = state.data.problems.includes(p);
+                        stepHtml += `
+                        <div class="checkbox-item ${isChecked ? 'checked' : ''}" onclick="toggleProblem('${p}')">
+                            <input type="checkbox" ${isChecked ? 'checked' : ''}>
+                            <span>${p}</span>
+                        </div>
+                    `;
+                    });
+                    stepHtml += `</div>`;
+                }
+                // Step 5: Location
+                else if (state.step === 5) {
+                    title = '道路救援地點';
+                    stepHtml = `
+                    <div class="form-group">
+                        <div class="radio-group">
+                             <label class="radio-item"><input type="radio" name="loctype" checked> 街道道路</label>
+                             <label class="radio-item"><input type="radio" name="loctype"> 國道</label>
+                             <label class="radio-item"><input type="radio" name="loctype"> 山區</label>
+                        </div>
+                    </div>
+                    <div class="map-placeholder">地圖載入中...</div>
+                    <div class="form-group">
+                         <input type="text" class="form-input" value="${state.data.address}" placeholder="地址或定位" oninput="state.data.address=this.value">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">停放位置</label>
+                        <div class="radio-group">
+                             <label class="radio-item"><input type="radio" name="floor" checked> 平面</label>
+                             <label class="radio-item"><input type="radio" name="floor"> 地下室</label>
+                             <label class="radio-item"><input type="radio" name="floor"> 立體停車場</label>
+                        </div>
+                    </div>
+                `;
+                }
+
+                html = `
+                <div class="form-card">
+                    <div class="step-indicator">${title}</div>
+                    ${subtext ? `<div class="step-subtext">${subtext}</div>` : ''}
+                    <div style="flex:1; overflow-y:auto;">${stepHtml}</div>
+                    <button class="btn-submit" onclick="nextStep()">${state.step === 5 ? '送出申請' : '下一步'}</button>
+                    ${state.step > 1 ? '<button class="btn-prev" onclick="prevStep()">上一步</button>' : '<button class="btn-prev" onclick="exitForm()">回首頁</button>'}
+                </div>
+            `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Logic
+        function startForm() {
+            state.view = 'form';
+            state.step = 1; // Start at Discount Selection
+            state.data = {
+                ...state.data,
+                discountType: '',
+                discountDetail: '',
+                cardNumber: ''
+            }; // Reset
+            render();
+        }
+
+        function startInquiry() {
+            state.view = 'inquiry';
+            state.inquiryResult = false;
+            render();
+        }
+
+        function doInquiry() {
+            if (!state.data.caseId || !state.data.searchPlate) {
+                alert('請輸入處理編號與車號');
+                return;
+            }
+            state.inquiryResult = true;
+            render();
+        }
+
+        function exitForm() {
+            state.view = 'home';
+            render();
+        }
+
+        function setDiscountType(type) {
+            state.data.discountType = type;
+            render();
+        }
+
+        function toggleProblem(p) {
+            if (state.data.problems.includes(p)) {
+                state.data.problems = state.data.problems.filter(x => x !== p);
+            } else {
+                state.data.problems.push(p);
+            }
+            render();
+        }
+
+        function nextStep() {
+            // Validation logic could go here
+            if (state.step === 1 && !state.data.discountType) {
+                alert('請選擇優惠方式');
+                return;
+            }
+            if (state.step === 2 && state.data.discountType === 'credit') {
+                if (!state.data.cardNumber) {
+                    alert('請輸入信用卡號');
+                    return;
+                }
+                if (!state.data.discountDetail) {
+                    alert('請選擇銀行');
+                    return;
+                }
+            }
+
+            let targetStep = state.step;
+
+            if (state.step === 1) {
+                // Logic for next step based on type
+                if (state.data.discountType === 'none') {
+                    targetStep = 3; // Skip Detail, go to Basic
+                } else {
+                    targetStep = 2; // Go to Detail
+                }
+            } else if (state.step === 2) {
+                targetStep = 3; // Go to Basic
+            } else if (state.step === 3) {
+                targetStep = 4; // Go to Problems
+            } else if (state.step === 4) {
+                targetStep = 5; // Go to Location
+            } else if (state.step === 5) {
+                // Submit
+                alert('申請已送出！\n' + JSON.stringify(state.data, null, 2));
+                exitForm();
+                return;
+            }
+
+            state.step = targetStep;
+            render();
+        }
+
+        function prevStep() {
+            let targetStep = state.step - 1;
+
+            // Skip Detail if coming back to Step 1 from Step 3 (if type was none)
+            if (state.step === 3 && state.data.discountType === 'none') {
+                targetStep = 1;
+            }
+
+            if (targetStep < 1) {
+                exitForm();
+            } else {
+                state.step = targetStep;
+                render();
+            }
+        }
+
+        // Init
+        render();
+    </script>
+
+</body>
+
+</html>
