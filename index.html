@@ -897,6 +897,145 @@
             padding: 10px;
             border-radius: 8px;
         }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: #2C2C2C;
+            padding: 30px;
+            border-radius: 16px;
+            width: 80%;
+            max-width: 320px;
+            text-align: center;
+            border: 1px solid #444;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            color: var(--color-primary);
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .modal-message {
+            color: #ddd;
+            font-size: 16px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            /* allow newlines */
+        }
+
+        .modal-btn {
+            background: var(--color-primary);
+            color: black;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* Progress Bar Styles */
+        .status-steps {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+
+        .status-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #444;
+            border: 2px solid #2C2C2C;
+            transition: 0.3s;
+        }
+
+        .status-step.active .step-dot {
+            background: var(--color-primary);
+            box-shadow: 0 0 10px var(--color-primary);
+        }
+
+        .step-label {
+            font-size: 10px;
+            color: #666;
+            transition: 0.3s;
+        }
+
+        .status-step.active .step-label {
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        .status-line {
+            flex: 1;
+            height: 2px;
+            background: #444;
+            margin: -15px 5px 0 5px;
+            /* Adjust vertical align with dots */
+        }
+
+        .status-line.active {
+            background: var(--color-primary);
+        }
+
+        /* Linear Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: #444;
+            border-radius: 3px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--color-primary);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
     </style>
 </head>
 
@@ -944,18 +1083,26 @@
                         alt="LINE"></button><button class="social-circle-btn"><img src="./icon_messenger.png"
                         alt="Messenger"></button></div>
         </div>
+        <!-- Custom Modal -->
+        <div id="custom-modal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-title">提示</div>
+                <div class="modal-message" id="modal-msg"></div>
+                <button class="modal-btn" onclick="closeModal()">確定</button>
+            </div>
+        </div>
     </div>
     <script> // State
 
         const state = {
             view: 'home', // 'home' | 'form' | 'inquiry' | 'join'
             step: 1,
-            inquiryResult: false,
+            inquiryResult: null, // null | object (order data)
             data: {
                 discountType: '',
                 discountDetail: '',
                 cardNumber: '',
-                caseId: '',
+                searchPhone: '', // Changed from caseId
                 searchPlate: '',
                 name: '',
                 gender: 'male',
@@ -1046,8 +1193,8 @@
                     <div class="section-title">案件查詢</div>
                     
                     <div class="form-group">
-                        <label class="form-label">處理編號</label>
-                        <input type="text" class="form-input" placeholder="請輸入編號" value="${state.data.caseId}" oninput="state.data.caseId=this.value">
+                        <label class="form-label">手機號碼</label>
+                        <input type="tel" class="form-input" placeholder="請輸入申請時的手機號碼" value="${state.data.searchPhone}" oninput="state.data.searchPhone=this.value">
                     </div>
                     <div class="form-group">
                         <label class="form-label">車號</label>
@@ -1055,47 +1202,71 @@
                     </div>
 
                     <button class="btn-submit" style="margin-bottom:20px;" onclick="doInquiry()">查詢</button>
-
+                    
                     ${state.inquiryResult ? `
                         <div class="inquiry-card">
-                            <div class="inquiry-header">
-                                <div class="driver-avatar"></div> <!-- Placeholder for avatar -->
-                                <div style="flex:1;">
-                                    <div style="font-weight:bold;">王小明 (司機)</div>
-                                    <div style="font-size:12px; color:#ccc;">好評率 98%</div>
+                            <div class="status-steps">
+                                <div class="status-step active">
+                                    <div class="step-dot"></div>
+                                    <div class="step-label">已接單</div>
                                 </div>
-                                <div style="font-weight:900; font-size:18px; color:var(--color-primary);">NT$2,500</div>
+                                <div class="status-line active"></div>
+                                <div class="status-step active">
+                                    <div class="step-dot"></div>
+                                    <div class="step-label">派車中</div>
+                                </div>
+                                <div class="status-line"></div>
+                                <div class="status-step">
+                                    <div class="step-dot"></div>
+                                    <div class="step-label">抵達</div>
+                                </div>
+                                <div class="status-line"></div>
+                                <div class="status-step">
+                                    <div class="step-dot"></div>
+                                    <div class="step-label">完成</div>
+                                </div>
                             </div>
+
+                            <div class="inquiry-header" style="margin-top:20px;">
+                                <div class="driver-avatar"></div>
+                                <div style="flex:1;">
+                                    <div style="font-weight:bold;">王大明 (司機)</div>
+                                    <div style="font-size:12px; color:#ccc;">車號: TLA-8888</div>
+                                </div>
+                                <div style="text-align:right;">
+                                    <div style="font-size:12px; color:#aaa;">案件編號</div>
+                                    <div style="font-weight:bold; color:var(--color-primary);">${state.inquiryResult.caseId}</div>
+                                </div>
+                            </div>
+
                             <div class="inquiry-grid">
                                 <div class="inquiry-cell">
-                                    <span class="cell-label">付款金額</span>
-                                    <span class="cell-value">NT$3,000</span>
+                                    <span class="cell-label">車主</span>
+                                    <span class="cell-value">${state.inquiryResult.name}</span>
                                 </div>
                                 <div class="inquiry-cell">
-                                    <span class="cell-label">發票號碼</span>
-                                    <span class="cell-value">HJ209912</span>
+                                    <span class="cell-label">優惠方式</span>
+                                    <span class="cell-value">${state.inquiryResult.discountDetail || state.inquiryResult.discountType}</span>
                                 </div>
                                 <div class="inquiry-cell">
-                                    <span class="cell-label">發票狀態</span>
-                                    <span class="cell-value">未開立</span>
+                                    <span class="cell-label">車型</span>
+                                    <span class="cell-value">${state.inquiryResult.plate}</span>
                                 </div>
                                 <div class="inquiry-cell">
-                                    <span class="cell-label">付款狀態</span>
-                                    <span class="cell-value">未付款</span>
+                                    <span class="cell-label">地點</span>
+                                    <span class="cell-value">${state.inquiryResult.locationType}</span>
                                 </div>
                             </div>
+                            
+                            <div style="margin-top:15px; background:#222; padding:10px; border-radius:8px; font-size:14px; display:flex; gap:10px;">
+                                <span style="color:#aaa;">故障與位置：</span>
+                                <span style="flex:1;">${state.inquiryResult.problems.join(', ')} @ ${state.inquiryResult.address}</span>
+                            </div>
+
                             <div class="inquiry-actions">
-                                <button class="pay-btn">付款</button>
+                                <button class="pay-btn" onclick="alert('開啟付款連結...')">前往付款</button>
                             </div>
-                            <div class="status-section">
-                                處理中...
-                            </div>
-                            <div class="map-placeholder" style="margin:0; border-radius:0; height:200px; border:none; background:#222;">
-                                <!-- Map Mock -->
-                                <div style="position:relative; width:100%; height:100%;">
-                                    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); color:#555;">地圖顯示車輛位置</div>
-                                </div>
-                            </div>
+
                         </div>
                     ` : ''}
                     
@@ -1200,7 +1371,7 @@
                             + 新增工作經驗
                         </div>
 
-                        <button class="btn-submit" onclick="alert('申請已送出！專人將會與您聯繫。'); exitForm();">送出申請</button>
+                        <button class="btn-submit" onclick="showModal('申請已送出！專人將會與您聯繫。'); exitForm();">送出申請</button>
                         <button class="btn-prev" onclick="setJoinStep(2)">上一步</button>
                     `;
                 }
@@ -1211,10 +1382,17 @@
                 let title = '';
                 let subtext = '';
 
+                // Progress Bar (Linear)
+                const progressBar = `
+                    <div class="progress-container">
+                        <div class="progress-fill" style="width: ${(state.step / 5) * 100}%"></div>
+                    </div>
+                `;
+
                 // Step 1: Discount Method
                 if (state.step === 1) {
-                    title = '我要叫車';
-                    subtext = '選擇優惠方式';
+                    title = '選擇優惠方式'; // Changed from '我要叫車'
+                    subtext = '請選擇一種優惠管道'; // Slightly updated subtext
                     stepHtml = `
                     <div class="grid-select">
                         <div class="grid-card ${state.data.discountType === 'credit' ? 'selected' : ''}" onclick="setDiscountType('credit')">
@@ -1236,6 +1414,13 @@
                     </div>
                 `;
                 }
+                // ... (other steps logic remains same, we just need to update the final HTML block)
+
+                // Skip to the HTML construction block
+                // We need to match the context to replace the proper lines if we can't replace the whole function.
+                // Since this is a large function, let's just replace the HTML construction part at the end of the loop using a targeted replace.
+                // Wait, I need to update title='我要叫車' too. I'll split into two edits.
+
                 // Step 2: Detail Selection (Conditional)
                 else if (state.step === 2) {
                     if (state.data.discountType === 'insurance') {
@@ -1350,7 +1535,9 @@
 
                 html = `
                 <div class="form-card">
-                    <div class="section-title">${title}</div>
+                    <div class="section-title">我要拖車</div>
+                    <div style="text-align:center; color:var(--color-primary); font-size:18px; margin-bottom:15px; font-weight:bold;">${title}</div>
+                    ${progressBar}
                     ${subtext ? `<div class="step-subtext">${subtext}</div>` : ''}
                     <div style="flex:1; overflow-y:auto;">${stepHtml}</div>
                     <button class="btn-submit" onclick="nextStep()">${state.step === 5 ? '送出申請' : '下一步'}</button>
@@ -1360,6 +1547,16 @@
             }
 
             container.innerHTML = html;
+        }
+
+        // Modal Logic
+        function showModal(msg) {
+            document.getElementById('modal-msg').innerText = msg;
+            document.getElementById('custom-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.remove('active');
         }
 
         // Logic
@@ -1383,12 +1580,31 @@
         }
 
         function doInquiry() {
-            if (!state.data.caseId || !state.data.searchPlate) {
-                alert('請輸入處理編號與車號');
+            if (!state.data.searchPhone || !state.data.searchPlate) {
+                showModal('請輸入手機號碼與車號');
                 return;
             }
 
-            state.inquiryResult = true;
+            const orders = JSON.parse(localStorage.getItem('towing_orders') || '[]');
+            let found = orders.find(o => o.phone === state.data.searchPhone && o.plate === state.data.searchPlate);
+
+            // Simulation Mode: If not found, create a mock one on the fly
+            if (!found) {
+                found = {
+                    caseId: 'SIM' + Math.floor(Math.random() * 10000),
+                    name: '測試車主',
+                    phone: state.data.searchPhone,
+                    plate: state.data.searchPlate,
+                    discountType: 'credit',
+                    discountDetail: '模擬銀行',
+                    locationType: '街道道路',
+                    address: '台北市信義區測試路一段',
+                    problems: ['模擬故障'],
+                    status: 'dispatched'
+                };
+            }
+
+            state.inquiryResult = found;
             render();
         }
 
@@ -1418,18 +1634,18 @@
 
             // Validation logic could go here
             if (state.step === 1 && !state.data.discountType) {
-                alert('請選擇優惠方式');
+                showModal('請選擇優惠方式');
                 return;
             }
 
             if (state.step === 2 && state.data.discountType === 'credit') {
                 if (!state.data.cardNumber) {
-                    alert('請輸入信用卡號');
+                    showModal('請輸入信用卡號');
                     return;
                 }
 
                 if (!state.data.discountDetail) {
-                    alert('請選擇銀行');
+                    showModal('請選擇銀行');
                     return;
                 }
             }
@@ -1461,8 +1677,21 @@
             }
 
             else if (state.step === 5) {
-                // Submit
-                alert('申請已送出！\n' + JSON.stringify(state.data, null, 2));
+                // Submit Mock Logic
+                const caseId = 'C' + Date.now().toString().slice(-6);
+                const orderData = {
+                    ...state.data,
+                    caseId: caseId,
+                    status: 'searching', // searching, dispatched, arrived, towing, done
+                    timestamp: new Date().toISOString()
+                };
+
+                // Save to LocalStorage (Mock Backend)
+                const orders = JSON.parse(localStorage.getItem('towing_orders') || '[]');
+                orders.push(orderData);
+                localStorage.setItem('towing_orders', JSON.stringify(orders));
+
+                showModal(`申請已送出！\n您的案件編號為：${caseId}\n\n不用擔心忘記，稍後可用「手機+車號」查詢進度。`);
                 exitForm();
                 return;
             }
