@@ -1053,12 +1053,7 @@
         function toggleProblem(p) { if (state.data.problems.includes(p)) state.data.problems = state.data.problems.filter(x => x !== p); else state.data.problems.push(p); render(); }
         function nextStep() { if (state.step === 1 && !state.data.discountType) return showModal('請選擇優惠方式'); let next = state.step; if (state.step === 1) next = state.data.discountType === 'none' ? 3 : 2; else if (state.step < 5) next++; else { const caseId = 'C' + Date.now().toString().slice(-6); showModal(`申請已送出！\n案件編號：${caseId}`); return exitForm(); } state.step = next; render(); }
         function prevStep() { let prev = state.step - 1; if (state.step === 3 && state.data.discountType === 'none') prev = 1; if (prev < 1) exitForm(); else { state.step = prev; render(); } }
-        function startJoin() { state.view = 'join'; state.joinData.step = 1; render(); toggleSidebar(); /* REMOVED from here in last step, but I'm rewriting entire file so I must ensure I keep that fix! Wait, previous replace_file_content removed toggleSidebar() from render's html attributes, but here in script... Oh, I see. In the previous fix I removed it from the FUNCTION startJoin. I must ensure this write_to_file keeps that fix. */ }
-        /* Actually the previous fix removed it from the HTML onclick attribute in render for one place, and added it to another. 
-           Wait, step 175 removed it from the function definition startJoin. 
-           Step 176 added it to the sidebar link onclick. 
-           I must replicate that logic in this full rewrite. 
-        */
+        function startJoin() { state.view = 'join'; state.joinData.step = 1; render(); }
         function setJoinStep(s) { state.joinData.step = s; render(); }
         function toggleJoinLicense(lic) { const i = state.joinData.licenses.indexOf(lic); if (i >= 0) state.joinData.licenses.splice(i, 1); else state.joinData.licenses.push(lic); render(); }
         function toggleJoinArea(a) { const i = state.joinData.areas.indexOf(a); if (i >= 0) state.joinData.areas.splice(i, 1); else state.joinData.areas.push(a); render(); }
