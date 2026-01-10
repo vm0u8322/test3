@@ -798,82 +798,162 @@
                 opacity: 1;
             }
         }
+
+        /* Join Driver Specific Styles */
+        .step-tabs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #444;
+        }
+
+        .step-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            color: #666;
+            font-weight: bold;
+            border-bottom: 3px solid transparent;
+            cursor: default;
+        }
+
+        .step-tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .upload-section {
+            margin-top: 10px;
+        }
+
+        .upload-title {
+            color: white;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .upload-box {
+            border: 2px dashed #444;
+            border-radius: 12px;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #252525;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            position: relative;
+        }
+
+        .upload-box:hover {
+            border-color: var(--color-primary);
+        }
+
+        .upload-icon {
+            font-size: 32px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .upload-text {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            border: 1px solid #444;
+            padding: 6px 16px;
+            border-radius: 20px;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .tag.selected {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .date-range {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .date-input {
+            flex: 1;
+            background: var(--color-input-bg);
+            border: 1px solid #444;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
     </style>
 </head>
 
 <body>
-
     <div id="app">
-        <header>
-            <button class="menu-btn" onclick="toggleSidebar()">
-                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+        <header><button class="menu-btn" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" width="24" height="24"
+                    stroke="currentColor" stroke-width="2" fill="none">
                     <line x1="3" y1="12" x2="21" y2="12"></line>
                     <line x1="3" y1="6" x2="21" y2="6"></line>
                     <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
-            <div class="logo-container" onclick="exitForm()">
-                <img src="./logo.png" alt="拜拖拜拖" class="logo-img">
-            </div>
-            <button class="join-btn">加入司機</button>
+                </svg></button>
+            <div class="logo-container" onclick="exitForm()"><img src="./logo.png" alt="拜拖拜拖" class="logo-img"></div>
+            <button class="join-btn" onclick="startJoin()">加入司機</button>
         </header>
-
         <!-- Sidebar Overlay & Menu -->
         <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
         <div class="sidebar">
-            <div class="sidebar-header">
-                <button class="close-btn" onclick="toggleSidebar()">✕</button>
-            </div>
+            <div class="sidebar-header"><button class="close-btn" onclick="toggleSidebar()">✕</button></div>
             <!-- Moved Footer Links Here -->
-            <a href="#" class="sidebar-link"><span>➜</span> 關於我們</a>
-            <a href="#" class="sidebar-link"><span>➜</span> 加入司機</a>
-            <a href="#" class="sidebar-link"><span>➜</span> 最新消息</a>
-            <a href="#" class="sidebar-link"><span>➜</span> 版權聲明</a>
-            <a href="#" class="sidebar-link"><span>➜</span> 價目表</a>
+            <a href="#" class="sidebar-link"><span>➜</span>關於我們</a>
+            <a href="#" class="sidebar-link" onclick="startJoin()"><span>➜</span>加入司機</a>
+            <a href="#" class="sidebar-link"><span>➜</span>最新消息</a>
+            <a href="#" class="sidebar-link"><span>➜</span>版權聲明</a>
+            <a href="#" class="sidebar-link"><span>➜</span>價目表</a>
         </div>
-
         <!-- Content Area -->
         <div id="content-area" style="flex: 1; display: flex; flex-direction: column;">
             <!-- Will be populated by render() -->
         </div>
-
         <!-- Footer (Static across views) -->
         <div class="footer">
             <div class="contact-info">
                 <div class="contact-btn">
-                    <div class="contact-icon">📞</div>
-                    <span class="contact-text">0800-366-995</span>
+                    <div class="contact-icon">📞</div><span class="contact-text">0800-366-995</span>
                 </div>
                 <div class="contact-btn">
-                    <div class="contact-icon">📱</div>
-                    <span class="contact-text">0966-339-339</span>
+                    <div class="contact-icon">📱</div><span class="contact-text">0966-339-339</span>
                 </div>
                 <div class="contact-btn">
-                    <div class="contact-icon">✉</div>
-                    <span class="contact-text" style="font-size:14px;">service@carbus.com.tw</span>
+                    <div class="contact-icon">✉</div><span class="contact-text"
+                        style="font-size:14px;">service@carbus.com.tw</span>
                 </div>
             </div>
-
-            <div class="social-links">
-                <button class="social-circle-btn">
-                    <img src="./icon_line.png" alt="LINE">
-                </button>
-                <button class="social-circle-btn">
-                    <img src="./icon_messenger.png" alt="Messenger">
-                </button>
-            </div>
+            <div class="social-links"><button class="social-circle-btn"><img src="./icon_line.png"
+                        alt="LINE"></button><button class="social-circle-btn"><img src="./icon_messenger.png"
+                        alt="Messenger"></button></div>
         </div>
     </div>
+    <script> // State
 
-    <script>
-        // State
         const state = {
-            view: 'home', // 'home' | 'form' | 'inquiry'
-            step: 1, // 1: DiscountType, 2: DiscountDetail, 3: BasicInfo, 4: Problems, 5: Location
+            view: 'home', // 'home' | 'form' | 'inquiry' | 'join'
+            step: 1,
             inquiryResult: false,
             data: {
-                discountType: '', // 'credit', 'insurance', 'garage', 'none'
-                discountDetail: '', // Bank name, Insurance Co, Brand
+                discountType: '',
+                discountDetail: '',
                 cardNumber: '',
                 caseId: '',
                 searchPlate: '',
@@ -885,8 +965,16 @@
                 locationType: 'street',
                 address: '',
                 floor: 'ground'
+            },
+            joinData: {
+                step: 1,
+                name: '', id: '', email: '', phone: '',
+                licenseType: 'pro',
+                licenses: [],
+                areas: [],
+                expStart: '', expEnd: '', company: '', jobDesc: ''
             }
-        };
+        }
 
         // Sidebar
         function toggleSidebar() {
@@ -951,11 +1039,11 @@
                         </div>
                     </div>
                 </div>
-            `;
+                `;
             } else if (state.view === 'inquiry') {
                 html = `
                 <div class="form-card">
-                    <div class="section-title">案件查詢<br><span style="font-size:12px; font-weight:normal; color:#aaa;">Case Status Inquiries</span></div>
+                    <div class="section-title">案件查詢</div>
                     
                     <div class="form-group">
                         <label class="form-label">處理編號</label>
@@ -974,9 +1062,9 @@
                                 <div class="driver-avatar"></div> <!-- Placeholder for avatar -->
                                 <div style="flex:1;">
                                     <div style="font-weight:bold;">王小明 (司機)</div>
-                                    <div style="font-size:12px; color:#666;">好評率 98%</div>
+                                    <div style="font-size:12px; color:#ccc;">好評率 98%</div>
                                 </div>
-                                <div style="font-weight:900; font-size:18px;">NT$2,500</div>
+                                <div style="font-weight:900; font-size:18px; color:var(--color-primary);">NT$2,500</div>
                             </div>
                             <div class="inquiry-grid">
                                 <div class="inquiry-cell">
@@ -1002,10 +1090,10 @@
                             <div class="status-section">
                                 處理中...
                             </div>
-                            <div class="map-placeholder" style="margin:0; border-radius:0; height:200px; border:none;">
+                            <div class="map-placeholder" style="margin:0; border-radius:0; height:200px; border:none; background:#222;">
                                 <!-- Map Mock -->
                                 <div style="position:relative; width:100%; height:100%;">
-                                    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); color:#aaa;">地圖顯示車輛位置</div>
+                                    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); color:#555;">地圖顯示車輛位置</div>
                                 </div>
                             </div>
                         </div>
@@ -1013,7 +1101,111 @@
                     
                     <button class="btn-prev" onclick="exitForm()">回首頁</button>
                 </div>
-             `;
+                `;
+            } else if (state.view === 'join') {
+                const s = state.joinData.step;
+                html = `
+                    <div class="form-card">
+                        <div class="section-title">司機註冊</div>
+                        <div class="step-tabs">
+                            <div class="step-tab ${s >= 1 ? 'active' : ''}">1.基本資料</div>
+                            <div class="step-tab ${s >= 2 ? 'active' : ''}">2.駕照資訊</div>
+                            <div class="step-tab ${s >= 3 ? 'active' : ''}">3.經歷</div>
+                        </div>
+                `;
+
+                if (s === 1) {
+                    html += `
+                        <div class="form-group">
+                            <label class="form-label">姓名</label>
+                            <input type="text" class="form-input" placeholder="請輸入全名" value="${state.joinData.name}" oninput="state.joinData.name=this.value">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">身分證字號</label>
+                            <input type="text" class="form-input" placeholder="請輸入身分證字號" value="${state.joinData.id}" oninput="state.joinData.id=this.value">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">聯絡信箱</label>
+                            <input type="email" class="form-input" placeholder="請輸入 E-mail" value="${state.joinData.email}" oninput="state.joinData.email=this.value">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">手機號碼</label>
+                            <input type="tel" class="form-input" placeholder="0912345678" value="${state.joinData.phone}" oninput="state.joinData.phone=this.value">
+                        </div>
+                        <div class="form-group">
+                             <div class="upload-title">身分證正面</div>
+                             <div class="upload-box">
+                                 <div class="upload-icon">📷</div>
+                                 <div class="upload-text">點擊上傳照片</div>
+                             </div>
+                        </div>
+                        <button class="btn-submit" onclick="setJoinStep(2)">下一步</button>
+                        <button class="btn-prev" onclick="exitForm()">取消</button>
+                    `;
+                } else if (s === 2) {
+                    const areas = ['台北市', '新北市', '桃園市', '台中市', '台南市', '高雄市', '宜蘭縣', '花蓮縣'];
+                    html += `
+                        <div class="form-group">
+                            <label class="form-label">駕照種類</label>
+                            <div class="radio-group">
+                                 <label class="radio-item"><input type="radio" name="ltype" ${state.joinData.licenseType === 'self' ? 'checked' : ''} onclick="state.joinData.licenseType='self'; render();"> 自用</label>
+                                 <label class="radio-item"><input type="radio" name="ltype" ${state.joinData.licenseType === 'pro' ? 'checked' : ''} onclick="state.joinData.licenseType='pro'; render();"> 職業</label>
+                            </div>
+                        </div>
+                         <div class="form-group">
+                            <label class="form-label">駕照類別 (可複選)</label>
+                            <div class="checkbox-list">
+                                <label class="checkbox-item ${state.joinData.licenses.includes('大貨車') ? 'checked' : ''}" onclick="toggleJoinLicense('大貨車')">
+                                    <input type="checkbox" ${state.joinData.licenses.includes('大貨車') ? 'checked' : ''}> 大貨車
+                                </label>
+                                <label class="checkbox-item ${state.joinData.licenses.includes('連結車') ? 'checked' : ''}" onclick="toggleJoinLicense('連結車')">
+                                    <input type="checkbox" ${state.joinData.licenses.includes('連結車') ? 'checked' : ''}> 連結車
+                                </label>
+                                <label class="checkbox-item ${state.joinData.licenses.includes('小客車') ? 'checked' : ''}" onclick="toggleJoinLicense('小客車')">
+                                    <input type="checkbox" ${state.joinData.licenses.includes('小客車') ? 'checked' : ''}> 小客車
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">可服務區域</label>
+                            <div class="tag-container">
+                                ${areas.map(a => `
+                                    <div class="tag ${state.joinData.areas.includes(a) ? 'selected' : ''}" onclick="toggleJoinArea('${a}')">${a}</div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <button class="btn-submit" onclick="setJoinStep(3)">下一步</button>
+                        <button class="btn-prev" onclick="setJoinStep(1)">上一步</button>
+                    `;
+                } else if (s === 3) {
+                    html += `
+                        <div class="form-group">
+                            <label class="form-label">工作起訖</label>
+                            <div class="date-range">
+                                <input type="date" class="date-input" value="${state.joinData.expStart}" onchange="state.joinData.expStart=this.value">
+                                <span>~</span>
+                                <input type="date" class="date-input" value="${state.joinData.expEnd}" onchange="state.joinData.expEnd=this.value">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">公司名稱</label>
+                            <input type="text" class="form-input" placeholder="請填寫公司名稱" value="${state.joinData.company}" oninput="state.joinData.company=this.value">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">工作內容</label>
+                            <textarea class="form-input" style="height:100px; resize:none;" placeholder="請簡述工作內容" oninput="state.joinData.jobDesc=this.value">${state.joinData.jobDesc}</textarea>
+                        </div>
+                        
+                        <div style="border:1px dashed #444; padding:15px; border-radius:12px; text-align:center; margin-bottom:20px; color:#888; cursor:pointer;">
+                            + 新增工作經驗
+                        </div>
+
+                        <button class="btn-submit" onclick="alert('申請已送出！專人將會與您聯繫。'); exitForm();">送出申請</button>
+                        <button class="btn-prev" onclick="setJoinStep(2)">上一步</button>
+                    `;
+                }
+
+                html += `</div>`;
             } else if (state.view === 'form') {
                 let stepHtml = '';
                 let title = '';
@@ -1158,7 +1350,7 @@
 
                 html = `
                 <div class="form-card">
-                    <div class="step-indicator">${title}</div>
+                    <div class="section-title">${title}</div>
                     ${subtext ? `<div class="step-subtext">${subtext}</div>` : ''}
                     <div style="flex:1; overflow-y:auto;">${stepHtml}</div>
                     <button class="btn-submit" onclick="nextStep()">${state.step === 5 ? '送出申請' : '下一步'}</button>
@@ -1174,12 +1366,13 @@
         function startForm() {
             state.view = 'form';
             state.step = 1; // Start at Discount Selection
+
             state.data = {
                 ...state.data,
                 discountType: '',
                 discountDetail: '',
                 cardNumber: ''
-            }; // Reset
+            }
             render();
         }
 
@@ -1194,6 +1387,7 @@
                 alert('請輸入處理編號與車號');
                 return;
             }
+
             state.inquiryResult = true;
             render();
         }
@@ -1211,23 +1405,29 @@
         function toggleProblem(p) {
             if (state.data.problems.includes(p)) {
                 state.data.problems = state.data.problems.filter(x => x !== p);
-            } else {
+            }
+
+            else {
                 state.data.problems.push(p);
             }
+
             render();
         }
 
         function nextStep() {
+
             // Validation logic could go here
             if (state.step === 1 && !state.data.discountType) {
                 alert('請選擇優惠方式');
                 return;
             }
+
             if (state.step === 2 && state.data.discountType === 'credit') {
                 if (!state.data.cardNumber) {
                     alert('請輸入信用卡號');
                     return;
                 }
+
                 if (!state.data.discountDetail) {
                     alert('請選擇銀行');
                     return;
@@ -1237,19 +1437,30 @@
             let targetStep = state.step;
 
             if (state.step === 1) {
+
                 // Logic for next step based on type
                 if (state.data.discountType === 'none') {
                     targetStep = 3; // Skip Detail, go to Basic
-                } else {
+                }
+
+                else {
                     targetStep = 2; // Go to Detail
                 }
-            } else if (state.step === 2) {
+            }
+
+            else if (state.step === 2) {
                 targetStep = 3; // Go to Basic
-            } else if (state.step === 3) {
+            }
+
+            else if (state.step === 3) {
                 targetStep = 4; // Go to Problems
-            } else if (state.step === 4) {
+            }
+
+            else if (state.step === 4) {
                 targetStep = 5; // Go to Location
-            } else if (state.step === 5) {
+            }
+
+            else if (state.step === 5) {
                 // Submit
                 alert('申請已送出！\n' + JSON.stringify(state.data, null, 2));
                 exitForm();
@@ -1270,16 +1481,46 @@
 
             if (targetStep < 1) {
                 exitForm();
-            } else {
+            }
+
+            else {
                 state.step = targetStep;
                 render();
             }
         }
 
+        // Join Driver Logic
+        function startJoin() {
+            state.view = 'join';
+            state.joinData.step = 1;
+            render();
+            // Close sidebar if open
+            const sidebar = document.querySelector('.sidebar');
+            if (sidebar.classList.contains('active')) toggleSidebar();
+        }
+
+        function setJoinStep(s) {
+            state.joinData.step = s;
+            render();
+        }
+
+        function toggleJoinLicense(lic) {
+            const idx = state.joinData.licenses.indexOf(lic);
+            if (idx >= 0) state.joinData.licenses.splice(idx, 1);
+            else state.joinData.licenses.push(lic);
+            render();
+        }
+
+        function toggleJoinArea(area) {
+            const idx = state.joinData.areas.indexOf(area);
+            if (idx >= 0) state.joinData.areas.splice(idx, 1);
+            else state.joinData.areas.push(area);
+            render();
+        }
+
         // Init
         render();
     </script>
-
 </body>
 
 </html>
