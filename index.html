@@ -4,37 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>拜拖拜拖 Towing Service</title>
+    <title>拜拖拜拖 Towing Service | 專業救援</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap"
         rel="stylesheet">
     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            /* Macaron Orange Theme Palette */
-            --color-background-start: #1a1a1a;
-            --color-background-end: #0d0d0d;
+            /* Professional Blue Theme Palette (Clean Light) */
+            --color-bg: #F5F7FA;
+            --color-surface: #FFFFFF;
 
-            --color-surface: rgba(40, 40, 40, 0.75);
-            --color-surface-solid: #222222;
-            --color-border: rgba(255, 255, 255, 0.12);
+            /* Royal Tech Blue */
+            --color-primary: #0066FF;
+            --color-primary-dark: #0052CC;
+            --color-primary-light: #E6F0FF;
 
-            /* Pale Macaron Orange */
-            --color-primary-start: #FFCC80;
-            --color-primary-end: #FFA726;
+            --color-text-main: #2D3748;
+            --color-text-sub: #718096;
+            --color-border: #E2E8F0;
 
-            --color-text: #E0E0E0;
-            --color-text-secondary: #AAAAAA;
-
-            --font-family: 'Kanit', 'Noto Sans TC', sans-serif;
+            --font-family: 'Noto Sans TC', sans-serif;
             --header-height: 70px;
 
-            --glass-blur: blur(14px);
-            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
-            --shadow-glow: 0 0 20px rgba(255, 204, 128, 0.15);
+            --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.03), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            --shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
             --radius-main: 16px;
         }
 
@@ -47,8 +43,8 @@
         body {
             margin: 0;
             padding: 0;
-            background: linear-gradient(180deg, var(--color-background-start), var(--color-background-end));
-            color: var(--color-text);
+            background: var(--color-bg);
+            color: var(--color-text-main);
             font-family: var(--font-family);
             min-height: 100vh;
             display: flex;
@@ -63,40 +59,39 @@
             flex-direction: column;
             min-height: 100vh;
             position: relative;
-            background: #000;
-            box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+            background: var(--color-bg);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.05);
+            /* Very subtle app shadow */
         }
 
-        /* Header */
+        /* Header - Clean White */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 0 20px;
             height: var(--header-height);
-            position: relative;
+            position: sticky;
+            top: 0;
             z-index: 100;
-            backdrop-filter: var(--glass-blur);
-            background: rgba(26, 26, 26, 0.9);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--color-border);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
         }
 
         .menu-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--color-border);
-            color: var(--color-primary-start);
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
+            background: transparent;
+            color: var(--color-primary);
+            /* Blue Hamburger */
+            width: 40px;
+            height: 40px;
+            border: none;
+            font-size: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .menu-btn:active {
-            transform: scale(0.95);
         }
 
         .logo-container {
@@ -106,7 +101,8 @@
             transform: translate(-50%, -50%);
             z-index: 1;
             cursor: pointer;
-            height: 48px;
+            height: 60px;
+            /* Increased Size */
             display: flex;
             align-items: center;
         }
@@ -114,36 +110,37 @@
         .logo-img {
             height: 100%;
             object-fit: contain;
-            mix-blend-mode: lighten;
+            /* Filter to turn white logo to Vivid Royal Blue */
+            filter: invert(32%) sepia(98%) saturate(7490%) hue-rotate(202deg) brightness(101%) contrast(105%);
         }
 
         .join-btn {
-            background: transparent;
-            border: 2px solid var(--color-primary-start);
-            color: var(--color-primary-start);
-            padding: 6px 14px;
-            border-radius: 8px;
+            background: var(--color-primary-light);
+            color: var(--color-primary);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            /* Pill shape for friendly feel */
             cursor: pointer;
-            font-weight: 700;
+            font-weight: 600;
             font-size: 13px;
-            transition: all 0.3s ease;
-            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
         }
 
         .join-btn:active {
-            background: var(--color-primary-start);
-            color: black;
+            background: var(--color-primary);
+            color: white;
         }
 
-        /* Sidebar Styles */
+        /* Sidebar Styles - Clean Light */
         .sidebar-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            backdrop-filter: blur(5px);
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(2px);
             z-index: 900;
             display: none;
             opacity: 0;
@@ -161,15 +158,13 @@
             left: -320px;
             width: 280px;
             height: 100%;
-            background: #252525;
+            background: white;
             z-index: 1000;
             transition: left 0.3s cubic-bezier(0.2, 1, 0.3, 1);
             padding: 30px;
-            display: flex;
             flex-direction: column;
-            gap: 15px;
-            box-shadow: 10px 0 40px rgba(0, 0, 0, 0.6);
-            border-right: 1px solid var(--color-border);
+            gap: 10px;
+            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.05);
         }
 
         .sidebar.active {
@@ -179,201 +174,193 @@
         .close-btn {
             background: none;
             border: none;
-            color: white;
+            color: var(--color-text-main);
             font-size: 24px;
             cursor: pointer;
             align-self: flex-end;
-            margin-bottom: 20px;
-            opacity: 0.7;
+            margin-bottom: 10px;
+            opacity: 0.5;
         }
 
         .sidebar-link {
-            color: #ddd;
+            color: var(--color-text-main);
             text-decoration: none;
             font-size: 16px;
-            padding: 14px 16px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.03);
+            font-weight: 500;
+            padding: 16px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             gap: 16px;
-            transition: transform 0.2s;
-            border: 1px solid transparent;
+            transition: background 0.1s;
         }
 
         .sidebar-link:active {
-            transform: scale(0.98);
-            border-color: var(--color-primary-start);
+            background: var(--color-bg);
+            color: var(--color-primary);
         }
 
         .sidebar-link span {
-            color: var(--color-primary-start);
-            font-size: 14px;
-            font-weight: bold;
+            color: var(--color-primary);
         }
 
-        /* Hero */
+        /* Hero - Full width but clean */
         .hero {
             padding: 0;
-            /* Remove padding */
             display: flex;
             flex-direction: column;
             align-items: center;
+            position: relative;
+            background: transparent;
+            margin-bottom: 20px;
+            box-shadow: none;
+            overflow: visible;
         }
 
         .hero img {
             width: 100%;
-            border-radius: 0;
-            /* No radius */
+            height: 240px;
+            /* Fixed height for consistency */
+            object-fit: cover;
             display: block;
-            margin-bottom: 24px;
-            box-shadow: none;
-            /* No shadow */
-            border: none;
-            /* No border */
             mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
-            /* Slight fade out */
             -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+            mix-blend-mode: multiply;
+            /* Make white transparent */
         }
 
-        .hero-text {
-            color: white;
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-bottom: 30px;
+        .hero-title {
             text-align: center;
-            opacity: 0.95;
-            margin-top: -10px;
-            /* Pull text up a bit */
+            color: var(--color-primary);
+            font-size: 24px;
+            font-weight: 800;
+            margin: 10px 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
         }
 
-        /* Action Buttons */
+        /* Action Buttons - Floating Cards */
         .action-container {
             display: flex;
             gap: 16px;
             width: 100%;
             justify-content: center;
-            padding-bottom: 30px;
-            padding-left: 20px;
-            padding-right: 20px;
+            padding: 0 24px 10px;
+            margin-top: 0;
+            /* Remove overlap */
+            z-index: 10;
         }
 
         .action-btn {
             flex: 1;
             flex-basis: 0;
-            aspect-ratio: 1.1;
-            border-radius: 12px;
+            aspect-ratio: 16/10;
+            border-radius: 16px;
             border: none;
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            transition: all 0.2s ease;
+            gap: 8px;
+            transition: transform 0.2s ease, box-shadow 0.2s;
             position: relative;
             overflow: hidden;
-            letter-spacing: 1px;
-            text-align: center;
+            box-shadow: var(--shadow-float);
         }
 
         .action-btn:active {
-            transform: scale(0.96);
+            transform: translateY(2px);
+            box-shadow: var(--shadow-card);
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--color-primary-start), var(--color-primary-end));
-            color: black;
-            box-shadow: 0 4px 15px rgba(255, 204, 128, 0.4);
+            background: var(--color-primary);
+            color: white;
         }
 
         .btn-secondary {
-            background: #2A2A2A;
-            color: var(--color-primary-start);
-            border: 2px solid var(--color-primary-start);
+            background: white;
+            color: var(--color-primary);
+            border: 1px solid var(--color-border);
         }
 
-        /* Service Cards */
+        /* Service Cards - Clean Grid */
         .service-section {
-            padding: 10px 24px 40px;
+            padding: 30px 24px;
         }
 
         .service-section-title {
-            text-align: center;
-            font-size: 20px;
-            font-weight: 900;
-            color: var(--color-primary-start);
-            margin-bottom: 24px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            text-align: left;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--color-text-main);
+            margin-bottom: 20px;
+            padding-left: 5px;
+            border-left: 4px solid var(--color-primary);
+            line-height: 1;
         }
 
         .service-list {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
         }
 
         .service-card {
             background: var(--color-surface);
-            backdrop-filter: var(--glass-blur);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-main);
-            padding: 24px;
+            border-radius: 16px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
             gap: 10px;
-            transition: transform 0.2s;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--color-border);
+            height: 160px;
         }
 
         .service-card:active {
             transform: scale(0.98);
+            background: var(--color-primary-light);
         }
 
         .service-icon-wrapper {
-            width: 60px;
-            height: 60px;
+            width: 48px;
+            height: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 42px;
-            color: var(--color-primary-start);
-            margin-bottom: 8px;
-            filter: drop-shadow(0 0 10px rgba(255, 204, 128, 0.3));
+            font-size: 28px;
+            color: var(--color-primary);
+            background: var(--color-primary-light);
+            border-radius: 12px;
+            margin-bottom: 5px;
         }
 
         .service-card h3 {
             margin: 0;
-            font-size: 18px;
-            color: var(--color-primary-start);
+            font-size: 15px;
+            color: var(--color-text-main);
             font-weight: 700;
         }
 
         .service-card p {
-            margin: 0;
-            font-size: 13px;
-            color: #bbb;
-            line-height: 1.6;
+            display: none;
+            /* Hide detail text for cleaner grid look, simple is better */
         }
 
         .btn-more {
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            color: var(--color-primary-start);
-            padding: 8px 24px;
-            border-radius: 4px;
-            font-weight: 700;
-            font-size: 12px;
-            cursor: pointer;
-            margin-top: 15px;
+            display: none;
         }
 
-        /* Form Logic */
+        /* Remove button, make whole card clickable */
+
+        /* Form Logic - Clean Inputs */
         .form-container,
         #content-area {
             flex: 1;
@@ -383,42 +370,37 @@
         }
 
         .form-card {
-            background: var(--color-surface);
-            backdrop-filter: var(--glass-blur);
-            border: 1px solid var(--color-border);
+            background: white;
+            box-shadow: var(--shadow-float);
             margin: 20px;
-            border-radius: var(--radius-main);
+            border-radius: 20px;
             padding: 30px 24px;
             flex: 1;
             display: flex;
             flex-direction: column;
-            position: relative;
+            border: 1px solid var(--color-border);
         }
 
         .section-title {
             text-align: center;
-            color: white;
+            color: var(--color-primary);
             font-size: 20px;
-            font-weight: 900;
+            font-weight: 800;
             margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid var(--color-border);
-            letter-spacing: 1px;
         }
 
         .progress-container {
             width: 100%;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 3px;
+            height: 4px;
+            background: #EDF2F7;
+            border-radius: 2px;
             margin-bottom: 30px;
             overflow: hidden;
         }
 
         .progress-fill {
             height: 100%;
-            background: var(--color-primary-start);
-            box-shadow: 0 0 15px var(--color-primary-start);
+            background: var(--color-primary);
             transition: width 0.3s ease;
         }
 
@@ -429,7 +411,7 @@
         }
 
         .grid-card {
-            background: rgba(255, 255, 255, 0.03);
+            background: white;
             border: 1px solid var(--color-border);
             border-radius: 12px;
             padding: 20px;
@@ -439,97 +421,96 @@
             justify-content: center;
             gap: 12px;
             cursor: pointer;
-            height: 130px;
+            height: 120px;
             transition: all 0.2s;
+            box-shadow: var(--shadow-card);
         }
 
         .grid-card.selected {
-            background: rgba(255, 204, 128, 0.1);
-            border-color: var(--color-primary-start);
-            box-shadow: 0 0 15px rgba(255, 204, 128, 0.1) inset;
+            background: var(--color-primary-light);
+            border-color: var(--color-primary);
+            color: var(--color-primary);
         }
 
         .grid-card .icon {
-            font-size: 32px;
+            font-size: 28px;
             margin-bottom: 5px;
-            color: #ddd;
+            color: var(--color-text-sub);
         }
 
         .grid-card.selected .icon {
-            color: var(--color-primary-start);
+            color: var(--color-primary);
         }
 
         .grid-card span {
             font-weight: 700;
-            color: #ddd;
+            color: var(--color-text-main);
             font-size: 14px;
         }
 
+        .grid-card.selected span {
+            color: var(--color-primary);
+        }
+
         .form-group {
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .form-label {
             display: block;
-            color: var(--color-primary-start);
+            color: var(--color-text-sub);
             margin-bottom: 8px;
             font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            font-weight: 600;
         }
 
         .form-input {
             width: 100%;
-            background: rgba(0, 0, 0, 0.3);
-            border: 2px solid #333;
-            color: white;
+            background: #F7FAFC;
+            border: 1px solid var(--color-border);
+            color: var(--color-text-main);
             padding: 14px;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 16px;
-            font-family: inherit;
             outline: none;
             transition: all 0.2s;
         }
 
         .form-input:focus {
-            border-color: var(--color-primary-start);
-            background: rgba(0, 0, 0, 0.5);
+            border-color: var(--color-primary);
+            background: white;
+            box-shadow: 0 0 0 3px var(--color-primary-light);
         }
 
         .btn-submit {
-            background: var(--color-primary-start);
-            color: black;
-            font-weight: 800;
+            background: var(--color-primary);
+            color: white;
+            font-weight: 700;
             padding: 16px;
-            border-radius: 8px;
+            border-radius: 12px;
             border: none;
             width: 100%;
-            font-size: 18px;
+            font-size: 16px;
             cursor: pointer;
             margin-top: 24px;
-            letter-spacing: 1px;
-            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 102, 255, 0.2);
+            transition: transform 0.1s;
         }
 
         .btn-submit:active {
-            transform: translateY(4px);
+            transform: scale(0.98);
         }
 
         .btn-prev {
             background: transparent;
-            color: #888;
+            color: var(--color-text-sub);
             padding: 16px;
-            border-radius: 8px;
+            border-radius: 12px;
             border: none;
             width: 100%;
-            font-size: 15px;
+            font-size: 14px;
             cursor: pointer;
-            margin-top: 10px;
-        }
-
-        .btn-prev:hover {
-            color: white;
+            margin-top: 5px;
         }
 
         .detail-list {
@@ -539,7 +520,7 @@
         }
 
         .detail-item {
-            background: rgba(255, 255, 255, 0.03);
+            background: white;
             padding: 15px;
             border-radius: 12px;
             display: flex;
@@ -548,14 +529,14 @@
             justify-content: center;
             gap: 10px;
             cursor: pointer;
-            border: 1px solid transparent;
+            border: 1px solid var(--color-border);
             height: 100px;
-            transition: all 0.2s;
+            box-shadow: var(--shadow-card);
         }
 
         .detail-item.selected {
-            background: rgba(255, 204, 128, 0.1);
-            border-color: var(--color-primary-start);
+            background: var(--color-primary-light);
+            border-color: var(--color-primary);
         }
 
         .detail-item img {
@@ -566,15 +547,16 @@
 
         .detail-item span {
             font-size: 13px;
-            color: #ddd;
+            color: var(--color-text-main);
+            font-weight: 500;
         }
 
-        /* Footer */
+        /* Footer - Clean White */
         .footer {
             margin-top: auto;
             border-top: 1px solid var(--color-border);
-            padding: 24px;
-            background: #111;
+            padding: 24px 24px 40px;
+            background: white;
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
@@ -583,53 +565,44 @@
         .contact-info {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 12px;
         }
 
         .contact-btn {
-            background: #252525;
-            color: #ccc;
-            padding: 8px 14px;
-            border-radius: 4px;
+            background: var(--color-bg);
+            color: var(--color-text-main);
+            padding: 8px 12px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
-            gap: 12px;
-            border: 1px solid #333;
+            gap: 10px;
+            font-weight: 500;
             font-size: 13px;
         }
 
         .contact-icon {
-            background: var(--color-primary-start);
-            width: 24px;
-            height: 24px;
-            border-radius: 4px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: black;
-            font-size: 12px;
-            font-weight: bold;
-            flex-shrink: 0;
+            color: var(--color-primary);
+            font-size: 16px;
         }
 
         .social-links {
             display: flex;
             gap: 12px;
             flex-direction: column;
-            /* Vertical */
         }
 
         .social-circle-btn {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            border: 1px solid #333;
-            background: #252525;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--color-border);
+            background: white;
             padding: 10px;
             cursor: pointer;
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
+            box-shadow: var(--shadow-card);
         }
 
         .social-circle-btn img {
@@ -638,14 +611,14 @@
             object-fit: contain;
         }
 
-        /* Modal */
+        /* Modal - Soft Shadow */
         .modal-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.9);
+            background: rgba(0, 0, 0, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -653,7 +626,7 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.3s;
-            backdrop-filter: blur(5px);
+            backdrop-filter: blur(4px);
         }
 
         .modal-overlay.active {
@@ -662,14 +635,13 @@
         }
 
         .modal-content {
-            background: #1a1a1a;
+            background: white;
             padding: 30px;
-            border-radius: 16px;
+            border-radius: 20px;
             width: 80%;
             max-width: 320px;
             text-align: center;
-            border: 1px solid #333;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
             transform: scale(0.95);
             transition: transform 0.3s;
         }
@@ -679,36 +651,29 @@
         }
 
         .modal-title {
-            color: var(--color-primary-start);
+            color: var(--color-primary);
             font-size: 20px;
-            font-weight: 900;
-            margin-bottom: 15px;
-            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 10px;
         }
 
         .modal-message {
-            color: #ccc;
+            color: var(--color-text-main);
             font-size: 15px;
             margin-bottom: 25px;
             line-height: 1.6;
-            white-space: pre-wrap;
         }
 
         .modal-btn {
-            background: var(--color-primary-start);
-            color: black;
+            background: var(--color-primary);
+            color: white;
             border: none;
             padding: 12px 0;
-            border-radius: 8px;
+            border-radius: 10px;
             font-weight: bold;
             font-size: 16px;
             width: 100%;
             cursor: pointer;
-            transition: transform 0.1s;
-        }
-
-        .modal-btn:active {
-            transform: translateY(4px);
         }
 
         /* Radio & Checkbox */
@@ -719,26 +684,28 @@
         }
 
         .radio-item {
-            background: rgba(255, 255, 255, 0.05);
+            background: white;
             padding: 12px 16px;
             border-radius: 8px;
+            border: 1px solid var(--color-border);
             display: flex;
             align-items: center;
             gap: 10px;
             cursor: pointer;
-            border: 1px solid transparent;
             transition: all 0.2s;
-            color: #ccc;
+            color: var(--color-text-main);
+            font-weight: 500;
+            box-shadow: var(--shadow-card);
         }
 
         .radio-item:has(input:checked) {
-            background: rgba(255, 204, 128, 0.15);
-            border-color: var(--color-primary-start);
-            color: var(--color-primary-start);
+            background: var(--color-primary-light);
+            border-color: var(--color-primary);
+            color: var(--color-primary);
         }
 
         .radio-item input {
-            accent-color: var(--color-primary-start);
+            accent-color: var(--color-primary);
         }
 
         .checkbox-list {
@@ -748,25 +715,27 @@
         }
 
         .checkbox-item {
-            background: rgba(255, 255, 255, 0.05);
+            background: white;
             padding: 16px;
-            border-radius: 8px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             gap: 12px;
             cursor: pointer;
-            border: 1px solid transparent;
-            color: #ccc;
+            border: 1px solid var(--color-border);
+            color: var(--color-text-main);
+            box-shadow: var(--shadow-card);
         }
 
         .checkbox-item.checked {
-            background: rgba(255, 204, 128, 0.1);
-            border-color: var(--color-primary-start);
-            color: white;
+            background: var(--color-primary-light);
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            font-weight: bold;
         }
 
         .checkbox-item input {
-            accent-color: var(--color-primary-start);
+            accent-color: var(--color-primary);
             width: 18px;
             height: 18px;
         }
@@ -774,18 +743,19 @@
         .map-placeholder {
             width: 100%;
             height: 180px;
-            background: #111;
+            background: #EDF2F7;
             border-radius: 12px;
             display: flex;
             justify-content: center;
             align-items: center;
-            color: #555;
+            color: #A0AEC0;
             margin-bottom: 20px;
-            border: 2px dashed #333;
+            border: 2px dashed #CBD5E0;
         }
 
+        /* Inquiry Card */
         .inquiry-card {
-            background: rgba(0, 0, 0, 0.3);
+            background: #FAFAFA;
             border-radius: 12px;
             overflow: hidden;
             margin-top: 20px;
@@ -798,19 +768,21 @@
             padding: 16px;
             border-bottom: 1px solid var(--color-border);
             gap: 12px;
+            background: white;
         }
 
         .driver-avatar {
             width: 50px;
             height: 50px;
             border-radius: 50%;
-            background: #333;
+            background: #CBD5E0;
         }
 
         .inquiry-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             border-bottom: 1px solid var(--color-border);
+            background: white;
         }
 
         .inquiry-cell {
@@ -824,15 +796,16 @@
         }
 
         .cell-label {
-            font-size: 12px;
-            color: #888;
+            font-size: 11px;
+            color: var(--color-text-sub);
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .cell-value {
             font-size: 15px;
             font-weight: bold;
-            color: white;
+            color: var(--color-text-main);
         }
 
         .status-steps {
@@ -856,37 +829,37 @@
             width: 14px;
             height: 14px;
             border-radius: 50%;
-            background: #333;
-            border: 3px solid #222;
+            background: #E2E8F0;
+            border: 3px solid white;
             transition: 0.3s;
         }
 
         .status-step.active .step-dot {
-            background: var(--color-primary-start);
-            box-shadow: 0 0 10px var(--color-primary-start);
-            border-color: transparent;
+            background: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-primary-light);
+            border-color: white;
         }
 
         .step-label {
             font-size: 11px;
-            color: #666;
+            color: var(--color-text-sub);
             transition: 0.3s;
         }
 
         .status-step.active .step-label {
-            color: var(--color-primary-start);
+            color: var(--color-primary);
             font-weight: bold;
         }
 
         .status-line {
             flex: 1;
             height: 3px;
-            background: #333;
+            background: #E2E8F0;
             margin: -20px 5px 0 5px;
         }
 
         .status-line.active {
-            background: var(--color-primary-start);
+            background: var(--color-primary);
         }
 
         .tag-container {
@@ -897,41 +870,42 @@
         }
 
         .tag {
-            border: 1px solid #444;
+            border: 1px solid var(--color-border);
             padding: 8px 16px;
-            border-radius: 4px;
-            color: #aaa;
+            border-radius: 20px;
+            color: var(--color-text-sub);
             cursor: pointer;
             font-size: 13px;
             transition: 0.2s;
+            background: white;
         }
 
         .tag.selected {
-            border-color: var(--color-primary-start);
-            color: #000;
-            background: var(--color-primary-start);
+            border-color: var(--color-primary);
+            color: white;
+            background: var(--color-primary);
         }
 
         .step-tabs {
             display: flex;
             justify-content: space-between;
             margin-bottom: 24px;
-            border-bottom: 2px solid #222;
+            border-bottom: 1px solid var(--color-border);
         }
 
         .step-tab {
             flex: 1;
             text-align: center;
             padding: 12px;
-            color: #666;
+            color: var(--color-text-sub);
             font-weight: bold;
             border-bottom: 3px solid transparent;
             cursor: default;
         }
 
         .step-tab.active {
-            color: var(--color-primary-start);
-            border-bottom-color: var(--color-primary-start);
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
         }
 
         .hidden {
@@ -1006,29 +980,29 @@
         function render() {
             const container = document.getElementById('content-area'); let html = '';
             if (state.view === 'home') {
-                html = `<div class="hero"><img src="./hero_bg_modern.png" alt="Roadside Assistance"><div class="hero-text">快速道路救援服務</div>
-                    <div class="action-container"><button class="action-btn btn-primary" onclick="startForm()"><i class="fas fa-truck-pickup" style="font-size:32px; margin-bottom:5px;"></i>我要拖車</button><button class="action-btn btn-secondary" onclick="startInquiry()"><i class="fas fa-search" style="font-size:32px; margin-bottom:5px;"></i>案件查詢</button></div></div>
-                <div class="service-section"><div class="service-section-title"><span>服務項目</span></div><div class="service-list">
-                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-truck-pickup"></i></div><h3>道路救援</h3><p>服務收費 1200 元起 | 24小時隨時服務</p><button class="btn-more">了解更多</button></div>
-                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-warehouse"></i></div><h3>地下室拖吊</h3><p>地下室作業，高度限制1.8米以上皆可服務</p><button class="btn-more">了解更多</button></div>
-                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-truck-moving"></i></div><h3>車輛配送</h3><p>全車載運長途方案</p><button class="btn-more">了解更多</button></div>
-                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-gem"></i></div><h3>超跑運送</h3><p>高單價車輛運送</p><button class="btn-more">了解更多</button></div>
-                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-motorcycle"></i></div><h3>機車救援</h3><p>機車道路救援拖運服務</p><button class="btn-more">了解更多</button></div>
-                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-tools"></i></div><h3>車輛維修</h3><p>汽車維修、補胎、鈑金烤漆</p><button class="btn-more">了解更多</button></div>
+                html = `<div class="hero"><img src="./hero_blueprint_day_blue.png" alt="Roadside Assistance"></div><div class="hero-title">快速道路救援服務</div>
+                    <div class="action-container"><button class="action-btn btn-primary" onclick="startForm()"><i class="fas fa-truck-pickup" style="font-size:28px; margin-bottom:5px;"></i>我要拖車</button><button class="action-btn btn-secondary" onclick="startInquiry()"><i class="fas fa-search" style="font-size:28px; margin-bottom:5px;"></i>案件查詢</button></div>
+                <div class="service-section"><div class="service-section-title">服務項目 Service</div><div class="service-list">
+                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-truck-pickup"></i></div><h3>道路救援</h3></div>
+                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-warehouse"></i></div><h3>地下室拖吊</h3></div>
+                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-truck-moving"></i></div><h3>車輛配送</h3></div>
+                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-gem"></i></div><h3>超跑運送</h3></div>
+                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-motorcycle"></i></div><h3>機車救援</h3></div>
+                    <div class="service-card"><div class="service-icon-wrapper"><i class="fas fa-tools"></i></div><h3>車輛維修</h3></div>
                 </div></div>`;
             } else if (state.view === 'inquiry') {
                 html = `<div class="form-card"><div class="section-title">案件查詢</div>
                     <div class="form-group"><label class="form-label">手機號碼</label><input type="tel" class="form-input" placeholder="請輸入申請時的手機號碼" value="${state.data.searchPhone}" oninput="state.data.searchPhone=this.value"></div>
                     <div class="form-group"><label class="form-label">車號</label><input type="text" class="form-input" placeholder="請輸入車號" value="${state.data.searchPlate}" oninput="state.data.searchPlate=this.value"></div>
                     <button class="btn-submit" style="margin-bottom:20px;" onclick="doInquiry()">查詢</button>
-                    ${state.inquiryResult ? `<div class="inquiry-card"><div class="status-steps" style="margin-top:20px; padding:0 10px;"><div class="status-step active"><div class="step-dot"></div><div class="step-label">已接單</div></div><div class="status-line active"></div><div class="status-step active"><div class="step-dot"></div><div class="step-label">派車中</div></div><div class="status-line"></div><div class="status-step"><div class="step-dot"></div><div class="step-label">抵達</div></div><div class="status-line"></div><div class="status-step"><div class="step-dot"></div><div class="step-label">完成</div></div></div><div class="inquiry-header" style="margin-top:10px;"><div class="driver-avatar"></div><div style="flex:1;"><div style="font-weight:bold; font-size:15px;">王大明 (司機)</div><div style="font-size:12px; color:#aaa;">車號: TLA-8888</div></div><div style="text-align:right;"><div style="font-size:11px; color:#888;">案件編號</div><div style="font-weight:bold; color:var(--color-primary-start);">${state.inquiryResult.caseId}</div></div></div><div class="inquiry-grid"><div class="inquiry-cell"><span class="cell-label">車主</span><span class="cell-value">${state.inquiryResult.name}</span></div><div class="inquiry-cell"><span class="cell-label">優惠方式</span><span class="cell-value">${state.inquiryResult.discountDetail || state.inquiryResult.discountType}</span></div><div class="inquiry-cell"><span class="cell-label">車型</span><span class="cell-value">${state.inquiryResult.plate}</span></div><div class="inquiry-cell"><span class="cell-label">地點</span><span class="cell-value">${state.inquiryResult.locationType}</span></div></div><div style="margin:15px; background:rgba(0,0,0,0.3); padding:10px; border-radius:8px; font-size:13px; display:flex; gap:10px;"><span style="color:#aaa;">故障與位置：</span><span style="flex:1;">${state.inquiryResult.problems.join(', ')} @ ${state.inquiryResult.address}</span></div><div class="inquiry-actions" style="padding:16px; text-align:center;"><button class="btn-primary" style="padding:10px 30px; border-radius:4px; border:none; font-weight:bold; cursor:pointer;" onclick="alert('開啟付款連結...')">前往付款</button></div></div>` : ''}
+                    ${state.inquiryResult ? `<div class="inquiry-card"><div class="status-steps" style="margin-top:20px; padding:0 10px;"><div class="status-step active"><div class="step-dot"></div><div class="step-label">已接單</div></div><div class="status-line active"></div><div class="status-step active"><div class="step-dot"></div><div class="step-label">派車中</div></div><div class="status-line"></div><div class="status-step"><div class="step-dot"></div><div class="step-label">抵達</div></div><div class="status-line"></div><div class="status-step"><div class="step-dot"></div><div class="step-label">完成</div></div></div><div class="inquiry-header" style="margin-top:10px;"><div class="driver-avatar"></div><div style="flex:1;"><div style="font-weight:bold; font-size:15px; color:var(--color-primary);">王大明 (司機)</div><div style="font-size:12px; color:#aaa;">車號: TLA-8888</div></div><div style="text-align:right;"><div style="font-size:11px; color:#888;">案件編號</div><div style="font-weight:bold; color:var(--color-text-main);">${state.inquiryResult.caseId}</div></div></div><div class="inquiry-grid"><div class="inquiry-cell"><span class="cell-label">車主</span><span class="cell-value">${state.inquiryResult.name}</span></div><div class="inquiry-cell"><span class="cell-label">優惠方式</span><span class="cell-value">${state.inquiryResult.discountDetail || state.inquiryResult.discountType}</span></div><div class="inquiry-cell"><span class="cell-label">車型</span><span class="cell-value">${state.inquiryResult.plate}</span></div><div class="inquiry-cell"><span class="cell-label">地點</span><span class="cell-value">${state.inquiryResult.locationType}</span></div></div><div style="margin:15px; background:#F5F7FA; padding:10px; border-radius:8px; font-size:13px; display:flex; gap:10px; border:1px solid #E2E8F0;"><span style="color:#718096;">故障與位置：</span><span style="flex:1; color:#2D3748;">${state.inquiryResult.problems.join(', ')} @ ${state.inquiryResult.address}</span></div><div class="inquiry-actions" style="padding:16px; text-align:center;"><button class="btn-submit" style="padding:10px 30px; margin-top:0;" onclick="alert('開啟付款連結...')">前往付款</button></div></div>` : ''}
                     <button class="btn-prev" onclick="exitForm()">回首頁</button></div>`;
             } else if (state.view === 'join') {
                 const s = state.joinData.step;
                 html = `<div class="form-card"><div class="section-title">司機註冊</div><div class="step-tabs"><div class="step-tab ${s >= 1 ? 'active' : ''}">基本資料</div><div class="step-tab ${s >= 2 ? 'active' : ''}">駕照資訊</div><div class="step-tab ${s >= 3 ? 'active' : ''}">經歷</div></div>`;
-                if (s === 1) html += `<div class="form-group"><label class="form-label">姓名</label><input type="text" class="form-input" placeholder="請輸入全名" value="${state.joinData.name}" oninput="state.joinData.name=this.value"></div><div class="form-group"><label class="form-label">身分證字號</label><input type="text" class="form-input" placeholder="請輸入身分證字號" value="${state.joinData.id}" oninput="state.joinData.id=this.value"></div><div class="form-group"><label class="form-label">聯絡信箱</label><input type="email" class="form-input" placeholder="請輸入 E-mail" value="${state.joinData.email}" oninput="state.joinData.email=this.value"></div><div class="form-group"><label class="form-label">手機號碼</label><input type="tel" class="form-input" placeholder="0912345678" value="${state.joinData.phone}" oninput="state.joinData.phone=this.value"></div><div class="form-group"><div style="color:white; margin-bottom:8px; font-weight:bold;">身分證正面</div><div style="border:2px dashed #444; border-radius:8px; height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.03);"><div style="font-size:24px; color:#666; margin-bottom:5px;">📷</div><div style="color:#888; font-size:12px;">點擊上傳照片</div></div></div><button class="btn-submit" onclick="setJoinStep(2)">下一步</button><button class="btn-prev" onclick="exitForm()">取消</button>`;
+                if (s === 1) html += `<div class="form-group"><label class="form-label">姓名</label><input type="text" class="form-input" placeholder="請輸入全名" value="${state.joinData.name}" oninput="state.joinData.name=this.value"></div><div class="form-group"><label class="form-label">身分證字號</label><input type="text" class="form-input" placeholder="請輸入身分證字號" value="${state.joinData.id}" oninput="state.joinData.id=this.value"></div><div class="form-group"><label class="form-label">聯絡信箱</label><input type="email" class="form-input" placeholder="請輸入 E-mail" value="${state.joinData.email}" oninput="state.joinData.email=this.value"></div><div class="form-group"><label class="form-label">手機號碼</label><input type="tel" class="form-input" placeholder="0912345678" value="${state.joinData.phone}" oninput="state.joinData.phone=this.value"></div><div class="form-group"><div style="color:var(--color-text-main); margin-bottom:8px; font-weight:bold;">身分證正面</div><div style="border:2px dashed #CBD5E0; border-radius:8px; height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#F7FAFC;"><div style="font-size:24px; color:#A0AEC0; margin-bottom:5px;">📷</div><div style="color:#718096; font-size:12px;">點擊上傳照片</div></div></div><button class="btn-submit" onclick="setJoinStep(2)">下一步</button><button class="btn-prev" onclick="exitForm()">取消</button>`;
                 else if (s === 2) { const areas = ['台北市', '新北市', '桃園市', '台中市', '台南市', '高雄市', '宜蘭縣', '花蓮縣']; html += `<div class="form-group"><label class="form-label">駕照種類</label><div class="radio-group"><label class="radio-item"><input type="radio" name="ltype" ${state.joinData.licenseType === 'self' ? 'checked' : ''} onclick="state.joinData.licenseType='self'; render();"> 自用</label><label class="radio-item"><input type="radio" name="ltype" ${state.joinData.licenseType === 'pro' ? 'checked' : ''} onclick="state.joinData.licenseType='pro'; render();"> 職業</label></div></div><div class="form-group"><label class="form-label">駕照類別 (可複選)</label><div class="checkbox-list"><label class="checkbox-item ${state.joinData.licenses.includes('大貨車') ? 'checked' : ''}" onclick="toggleJoinLicense('大貨車')"><input type="checkbox" ${state.joinData.licenses.includes('大貨車') ? 'checked' : ''}> 大貨車</label><label class="checkbox-item ${state.joinData.licenses.includes('連結車') ? 'checked' : ''}" onclick="toggleJoinLicense('連結車')"><input type="checkbox" ${state.joinData.licenses.includes('連結車') ? 'checked' : ''}> 連結車</label><label class="checkbox-item ${state.joinData.licenses.includes('小客車') ? 'checked' : ''}" onclick="toggleJoinLicense('小客車')"><input type="checkbox" ${state.joinData.licenses.includes('小客車') ? 'checked' : ''}> 小客車</label></div></div><div class="form-group"><label class="form-label">可服務區域</label><div class="tag-container">${areas.map(a => `<div class="tag ${state.joinData.areas.includes(a) ? 'selected' : ''}" onclick="toggleJoinArea('${a}')">${a}</div>`).join('')}</div></div><button class="btn-submit" onclick="setJoinStep(3)">下一步</button><button class="btn-prev" onclick="setJoinStep(1)">上一步</button>`; }
-                else if (s === 3) html += `<div class="form-group"><label class="form-label">工作起訖</label><div style="display:flex; align-items:center; gap:10px;"><input type="date" class="form-input" value="${state.joinData.expStart}" onchange="state.joinData.expStart=this.value"><span style="color:#aaa;">~</span><input type="date" class="form-input" value="${state.joinData.expEnd}" onchange="state.joinData.expEnd=this.value"></div></div><div class="form-group"><label class="form-label">公司名稱</label><input type="text" class="form-input" placeholder="請填寫公司名稱" value="${state.joinData.company}" oninput="state.joinData.company=this.value"></div><div class="form-group"><label class="form-label">工作內容</label><textarea class="form-input" style="height:100px; resize:none;" placeholder="請簡述工作內容" oninput="state.joinData.jobDesc=this.value">${state.joinData.jobDesc}</textarea></div><div style="border:2px dashed #444; padding:15px; border-radius:8px; text-align:center; margin-bottom:20px; color:#888; cursor:pointer;">+ 新增工作經驗</div><button class="btn-submit" onclick="showModal('申請已送出！專人將會與您聯繫。'); exitForm();">送出申請</button><button class="btn-prev" onclick="setJoinStep(2)">上一步</button>`;
+                else if (s === 3) html += `<div class="form-group"><label class="form-label">工作起訖</label><div style="display:flex; align-items:center; gap:10px;"><input type="date" class="form-input" value="${state.joinData.expStart}" onchange="state.joinData.expStart=this.value"><span style="color:#aaa;">~</span><input type="date" class="form-input" value="${state.joinData.expEnd}" onchange="state.joinData.expEnd=this.value"></div></div><div class="form-group"><label class="form-label">公司名稱</label><input type="text" class="form-input" placeholder="請填寫公司名稱" value="${state.joinData.company}" oninput="state.joinData.company=this.value"></div><div class="form-group"><label class="form-label">工作內容</label><textarea class="form-input" style="height:100px; resize:none;" placeholder="請簡述工作內容" oninput="state.joinData.jobDesc=this.value">${state.joinData.jobDesc}</textarea></div><div style="border:2px dashed #CBD5E0; padding:15px; border-radius:8px; text-align:center; margin-bottom:20px; color:#718096; cursor:pointer;">+ 新增工作經驗</div><button class="btn-submit" onclick="showModal('申請已送出！專人將會與您聯繫。'); exitForm();">送出申請</button><button class="btn-prev" onclick="setJoinStep(2)">上一步</button>`;
                 html += `</div>`;
             } else if (state.view === 'form') {
                 const progressBar = `<div class="progress-container"><div class="progress-fill" style="width: ${(state.step / 5) * 100}%"></div></div>`;
@@ -1041,7 +1015,7 @@
                 } else if (state.step === 3) { title = '填寫基本資料'; stepHtml = `<div class="form-group"><label class="form-label">姓名</label><input type="text" class="form-input" placeholder="請輸入全名" value="${state.data.name}" oninput="state.data.name=this.value"></div><div class="form-group"><label class="form-label">性別</label><div class="radio-group"><label class="radio-item"><input type="radio" name="gender" ${state.data.gender === 'male' ? 'checked' : ''} onclick="state.data.gender='male'"> 男</label><label class="radio-item"><input type="radio" name="gender" ${state.data.gender === 'female' ? 'checked' : ''} onclick="state.data.gender='female'"> 女</label></div></div><div class="form-group"><label class="form-label">聯絡電話</label><input type="tel" class="form-input" placeholder="0912345678" value="${state.data.phone}" oninput="state.data.phone=this.value"></div><div class="form-group"><label class="form-label">車號</label><input type="text" class="form-input" placeholder="ABC-1234" value="${state.data.plate}" oninput="state.data.plate=this.value"></div>`; }
                 else if (state.step === 4) { title = '車輛故障情境'; stepHtml = `<div class="checkbox-list">${['我方車子卡死水溝/卡死山路', '我方車子故障', '事故', '爆胎', '沒油/沒電', '車鑰匙反鎖', '代客送油/水'].map(p => `<div class="checkbox-item ${state.data.problems.includes(p) ? 'checked' : ''}" onclick="toggleProblem('${p}')"><div style="display:flex; align-items:center;"><input type="checkbox" ${state.data.problems.includes(p) ? 'checked' : ''} style="margin-right:10px;"><span>${p}</span></div></div>`).join('')}</div>`; }
                 else if (state.step === 5) { title = '道路救援地點'; stepHtml = `<div class="form-group"><div class="radio-group"><label class="radio-item"><input type="radio" name="loctype" checked> 街道道路</label><label class="radio-item"><input type="radio" name="loctype"> 國道</label><label class="radio-item"><input type="radio" name="loctype"> 山區</label></div></div><div class="map-placeholder">地圖載入中...</div><div class="form-group"><input type="text" class="form-input" value="${state.data.address}" placeholder="地址或定位" oninput="state.data.address=this.value"></div><div class="form-group"><label class="form-label">停放位置</label><div class="radio-group"><label class="radio-item"><input type="radio" name="floor" checked> 平面</label><label class="radio-item"><input type="radio" name="floor"> 地下室</label><label class="radio-item"><input type="radio" name="floor"> 立體停車場</label></div></div>`; }
-                html = `<div class="form-card"><div class="section-title">我要拖車</div><div style="text-align:center; color:var(--color-primary-start); font-size:18px; margin-bottom:15px; font-weight:bold;">${title}</div>${progressBar}${subtext ? `<div style="text-align:center; color:#888; margin-bottom:20px; font-size:14px; margin-top:-15px;">${subtext}</div>` : ''}<div style="flex:1; overflow-y:auto; padding-bottom:10px;">${stepHtml}</div><button class="btn-submit" onclick="nextStep()">${state.step === 5 ? '送出申請' : '下一步'}</button>${state.step > 1 ? '<button class="btn-prev" onclick="prevStep()">上一步</button>' : '<button class="btn-prev" onclick="exitForm()">回首頁</button>'}</div>`;
+                html = `<div class="form-card"><div class="section-title">我要拖車</div><div style="text-align:center; color:var(--color-primary); font-size:16px; margin-bottom:15px; font-weight:bold;">${title}</div>${progressBar}${subtext ? `<div style="text-align:center; color:#718096; margin-bottom:20px; font-size:13px; margin-top:-15px;">${subtext}</div>` : ''}<div style="flex:1; overflow-y:auto; padding-bottom:10px;">${stepHtml}</div><button class="btn-submit" onclick="nextStep()">${state.step === 5 ? '送出申請' : '下一步'}</button>${state.step > 1 ? '<button class="btn-prev" onclick="prevStep()">上一步</button>' : '<button class="btn-prev" onclick="exitForm()">回首頁</button>'}</div>`;
             }
             container.innerHTML = html;
         }
